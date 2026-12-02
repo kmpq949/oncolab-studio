@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oncolab.local/schemas/module_interface.json",
+  "title": "OncoLab Studio Module Registry Contract",
+  "version": "0.1.0",
+  "type": "object",
+  "required": [
+    "module_id",
+    "display_name",
+    "category",
+    "version",
+    "status",
+    "input_schema",
+    "output_schema",
+    "default_config",
+    "api_prefix",
+    "frontend_route",
+    "computational_dependencies",
+    "validation_status"
+  ],
+  "properties": {
+    "module_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+    "display_name": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": ["experimental_design", "quantitative_analysis", "scientific_intelligence"]
+    },
+    "version": { "type": "string" },
+    "status": { "type": "string", "enum": ["implemented", "planned", "experimental"] },
+    "phase": { "type": "string" },
+    "description": { "type": "string" },
+    "input_schema": { "type": "object" },
+    "output_schema": { "type": "object" },
+    "default_config": { "type": "object" },
+    "api_prefix": { "type": ["string", "null"] },
+    "frontend_route": { "type": "string" },
+    "computational_dependencies": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "validation_status": {
+      "type": "string",
+      "enum": [
+        "not_implemented",
+        "software_verified_synthetic_only",
+        "cross_validated_reference",
+        "scientifically_validated_real_data"
+      ]
+    }
+  }
+}

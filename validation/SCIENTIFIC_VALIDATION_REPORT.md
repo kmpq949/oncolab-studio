@@ -1,0 +1,76 @@
+# Scientific Verification & Validation Report — OncoLab Studio v0.1.0
+
+> **Release**: `OncoLab Studio v0.1.0 — Pharmacology Foundation`  
+> **Designation**: Research Use Only (RUO) — Evaluation Release  
+> **Critical Distinction**: This report documents **automated software verification** against deterministic synthetic ground truth and analytical mathematical benchmarks. Synthetic verification alone does **not** establish scientific validation on real laboratory datasets or regulatory (GxP / 21 CFR Part 11) compliance.
+
+---
+
+## 1. Software Verification Results (`SV-01` through `SV-17`)
+
+All 17 pre-defined acceptance criteria in `validation/acceptance_criteria.md` were executed via `uv run pytest -v` and `npm --prefix frontend run test`:
+
+| Criterion | Scope | Automated Test(s) | Status |
+|---|---|---|---|
+| `SV-01` | Molar/mass concentration conversion (`M`–`fM`, `g/L`–`pg/mL`), `pIC50`, 6–1536 well coordinates | `tests/unit/test_units_and_import.py` | **PASS** |
+| `SV-02` | Raw measurement retention & unclipped `<0%` and `>100%` normalized values | `tests/scientific/test_pharmacology_validation.py::test_sv02_unclipped_values_preserved` | **PASS** |
+| `SV-03` | Strongly active 4PL/3PL ground-truth recovery (`|Δlog10(IC50)| <= 0.05`, `R² >= 0.99`) | `tests/scientific/test_pharmacology_validation.py::test_sv03_sv04_4pl_and_asymmetric_5pl_exact_midpoint` | **PASS** |
+| `SV-04` | Asymmetric 5PL (Richards) exact midpoint solving & AICc-justified selection over 4PL | `tests/scientific/test_pharmacology_validation.py::test_sv03_sv04_4pl_and_asymmetric_5pl_exact_midpoint` | **PASS** |
+| `SV-05` | Increasing response biomarker activation curve (`EC50` recovery `<= 0.05` log units) | `tests/scientific/test_pharmacology_validation.py::test_sv05_sv06_sv07_sv08_increasing_partial_inactive_and_out_of_range` | **PASS** |
+| `SV-06` | Partial responder distinguishes in-range Relative `IC50` from Absolute `IC50` (`not_reached`) | `tests/scientific/test_pharmacology_validation.py::test_sv05_sv06_sv07_sv08_increasing_partial_inactive_and_out_of_range` | **PASS** |
+| `SV-07` | Inactive flat compound flagged `flat_or_weak_response` (`not_estimable`) | `tests/scientific/test_pharmacology_validation.py::test_sv05_sv06_sv07_sv08_increasing_partial_inactive_and_out_of_range` | **PASS** |
+| `SV-08` | Out-of-range thresholds report `above_tested_range` (`> max_tested`) instead of extrapolated values | `tests/scientific/test_pharmacology_validation.py::test_sv05_sv06_sv07_sv08_increasing_partial_inactive_and_out_of_range` | **PASS** |
+| `SV-09` | Cytotoxic vs cytostatic NCI-60 (`GI50`, `TGI`, `LC50`, `Gmax`) & Hafner (`GR50`, `GRmax`, `GRinf`, `GEC50`) cross-validated against exact analytical solutions | `tests/scientific/test_pharmacology_validation.py::test_sv09_sv10_cytostatic_vs_cytotoxic_and_t0_guardrails` | **PASS** |
+| `SV-10` | Missing `T0` or non-growing vehicle controls (`N_veh <= 1.05 * N_T0`) strictly disable `GI50`/`GR50` | `tests/scientific/test_pharmacology_validation.py::test_sv09_sv10_cytostatic_vs_cytotoxic_and_t0_guardrails` | **PASS** |
+| `SV-11` | Multi-plate biological replicates preserve biological identity; individual replicate fits + biological-unit bootstrap CIs | `tests/scientific/test_pharmacology_validation.py::test_sv11_sv12_sv13_bio_replicates_mixed_units_outliers_and_qc` | **PASS** |
+| `SV-12` | Outlier spike detected via MAD-scaled residuals, never auto-excluded, mitigated by `soft_l1`, audited on user approval | `tests/scientific/test_pharmacology_validation.py::test_sv11_sv12_sv13_bio_replicates_mixed_units_outliers_and_qc` | **PASS** |
+| `SV-13` | `Z'`, `SSMD`, `%CV`, `S/B`, and synthetic `-25%` perimeter edge-effect detection (`p < 0.001`) | `tests/scientific/test_pharmacology_validation.py::test_sv11_sv12_sv13_bio_replicates_mixed_units_outliers_and_qc` | **PASS** |
+| `SV-14` | CSV, Excel (`.xlsx`), raw 8×12 matrix, plate map merge, DuckDB pagination, zero silent drops of malformed records | `tests/unit/test_units_and_import.py` | **PASS** |
+| `SV-15` | Multi-sheet Excel, CSV, Parquet, JSON, Methods, SVG/PDF/PNG/TIFF exports; Project ZIP export/reopen; bit-identical run reproduction (`< 1e-9` drift) | `tests/integration/test_api_and_reproducibility.py` | **PASS** |
+| `SV-16` | Non-localhost `Origin` → `403`, path traversal → `403`, optional `ONCOLAB_AUTH_TOKEN`, AI disabled by default, RUO immutable | `tests/security/test_security_boundaries.py` | **PASS** |
+| `SV-17` | Full 15-step Definition-of-Done workflow in headless Chromium (Playwright) with zero console/page errors | `tests/end_to_end/test_browser_workflow.py` | **PASS** |
+
+---
+
+## 2. Example Synthetic Study Recovery (`examples/example_pharmacology_analysis.json`)
+
+2-cell-line (`MDA-MB-231` vs `MCF-7`), 3-biological-replicate, 6-plate 72h CellTiter-Glo study with `Blank`, `Day-0 T0` (`4×` vehicle growth = `2.0` doublings), `DMSO`, and `Staurosporine`:
+
+| Compound | Cell Line | True IC50 (µM) | Fitted Rel IC50 (µM) | Abs IC50 (µM) | GI50 (µM) | GR50 (µM) | Growth Phenotype |
+|---|---|---:|---:|---:|---:|---:|---|
+| `ONC-101_ATRi` | `MDA-MB-231` | `0.120` | `0.1187` | `0.1218` | `0.0885` | `0.1009` | `cytotoxic` |
+| `ONC-101_ATRi` | `MCF-7` | `1.450` | `1.407` | `1.540` | `1.109` | `1.273` | `cytotoxic` (~11.9× selective) |
+| `ONC-204_CDK46i` | `MCF-7` | `0.320` | `0.3088` | `0.5783` | `0.3108` | `0.4218` | `cytostatic` (`LC50` not reached) |
+| `ONC-204_CDK46i` | `MDA-MB-231` | `0.550` | `0.5505` | `0.9957` | `0.5452` | `0.7311` | `cytostatic` (`LC50` not reached) |
+| `ONC-309_Partial` | `MDA-MB-231` | `0.400` (62% floor) | `0.439` | `> 30 (not reached)` | `5.613` | `> 30 (not reached)` | `partial_growth_inhibition` |
+| `ONC-309_Partial` | `MCF-7` | `0.850` (68% floor) | `0.8854` | `> 30 (not reached)` | `> 30 (not reached)` | `> 30 (not reached)` | `partial_growth_inhibition` |
+| `ONC-412_Inactive` | Both | Inactive | `Not estimable` | `Not estimable` | `Not estimable` | `Not estimable` | `minimal_or_inactive` |
+
+---
+
+## 3. Measured Workstation Performance Benchmarks
+
+Executed via `PYTHONPATH=. uv run python benchmarks/benchmark_pharmacology.py` on Linux x86_64 (`Python 3.12.16`, `2 vCPU`):
+
+### Multi-Plate Pharmacology & QC Pipeline
+| Rows | Plates | CSV (MB) | Parquet (MB) | Ingest → Parquet (s) | DuckDB Search Page (ms) | Pharmacology + QC (s) | Process RSS (MB) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| `800` | `10` | `0.07` | `0.01` | `0.243` | `61.0` | `1.167` | `300.1` |
+| `4,000` | `50` | `0.33` | `0.04` | `0.528` | `84.3` | `2.543` | `309.8` |
+| `16,000` | `200` | `1.32` | `0.15` | `1.992` | `107.7` | `9.057` | `347.5` |
+
+### Large-Table Polars Parquet & DuckDB Pagination
+| Rows | Parquet Size (MB) | Polars Zstd Write (s) | DuckDB ILIKE Search + 100-Row Page (ms) | Process RSS (MB) |
+|---:|---:|---:|---:|---:|
+| `100,000` | `1.57` | `0.378` | `375.8` | `359.3` |
+| `500,000` | `7.70` | `2.117` | `911.6` | `396.1` |
+
+---
+
+## 4. Scientific Validation Status & Remaining Real-Data Work
+
+- **Current Validation Status**: `software_verified_synthetic_only`
+- **Outstanding Scientific Validation Requirements**:
+  1. Head-to-head comparison against **GraphPad Prism** (v10+) on ≥25 real pharmaceutical CTG, CTG-3D, and HCI plates (confirming `|ΔpIC50| <= 0.05` across constrained/unconstrained 4PL/3PL/5PL fits).
+  2. Cross-validation of `GR50`, `GRmax`, `GRinf`, and `GEC50` outputs against the published Hafner et al. `GRmetrics` R/Python package on real oncology time-zero datasets.
+  3. Evaluation of edge-effect and spatial drift sensitivity across real 384-well and 1536-well high-throughput screening plates.

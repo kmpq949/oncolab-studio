@@ -1,0 +1,56 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+npm-debug.log*
+
+# Local runtime data, databases, confidential outputs & credentials
+.oncolab_data/
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.parquet
+*.env
+.env.*
+secrets/
+credentials/
+*.pem
+*.key
+*.log
+
+# Experimental data exclusions (keep only deterministic synthetic examples under examples/)
+data/
+raw_data/
+exports/
+tmp/
+*.fcs
+*.nd2
+*.czi
+*.lif
+*.tif
+*.tiff
+
+# Packaging build artifacts
+packaging/build/
+packaging/dist/
+*.spec.bak
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,418 @@
+"""Declarative Module Registry conforming to shared/schemas/module_interface.json.
+
+Only Universal Pharmacology Analyzer is marked 'implemented' in v0.1.0.
+All future modules are explicitly marked 'planned' and never present simulated results as working tools.
+"""
+
+from __future__ import annotations
+
+from typing import Any
+
+from pydantic import BaseModel
+
+
+class ModuleDescriptor(BaseModel):
+    module_id: str
+    display_name: str
+    short_name: str
+    category: str  # experimental_design | quantitative_analysis | scientific_intelligence
+    version: str
+    status: str  # implemented | planned
+    phase: str
+    description: str
+    input_schema: dict[str, Any]
+    output_schema: dict[str, Any]
+    default_config: dict[str, Any]
+    api_prefix: str | None
+    frontend_route: str
+    computational_dependencies: list[str]
+    validation_status: str  # not_implemented | software_verified_synthetic_only | cross_validated_reference | scientifically_validated_real_data
+
+
+_MODULES: list[ModuleDescriptor] = [
+    # Experimental Design (Planned)
+    ModuleDescriptor(
+        module_id="smart_plate_designer",
+        display_name="Smart Plate Designer",
+        short_name="Plate Designer",
+        category="experimental_design",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 2",
+        description="Interactive 6–1536 well plate layouts, serial dilutions, randomization, DMSO checks, and liquid-handler export.",
+        input_schema={"plate_format": "integer", "compounds": "array"},
+        output_schema={"plate_map_parquet": "string"},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/smart_plate_designer",
+        computational_dependencies=["numpy", "polars"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="laboratory_calculator",
+        display_name="Laboratory Calculator",
+        short_name="Lab Calculator",
+        category="experimental_design",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 2",
+        description="Molarity, serial dilution, stock preparation, cell seeding, doubling time, master mix, and DMSO calculations.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/laboratory_calculator",
+        computational_dependencies=["numpy"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="experimental_planner",
+        display_name="Experimental Planner",
+        short_name="Experiment Planner",
+        category="experimental_design",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 2",
+        description="Structured assay protocol design, replicate power planning, and timeline templates.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/experimental_planner",
+        computational_dependencies=["scipy", "statsmodels"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="antibody_panel_designer",
+        display_name="Antibody Panel Designer",
+        short_name="Antibody Panel",
+        category="experimental_design",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 6",
+        description="Multiplex immunofluorescence and flow cytometry fluorophore compatibility and spillover planning.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/antibody_panel_designer",
+        computational_dependencies=["numpy"],
+        validation_status="not_implemented",
+    ),
+    # Quantitative Analysis — Module 1 Implemented
+    ModuleDescriptor(
+        module_id="universal_pharmacology",
+        display_name="Universal Pharmacology Analyzer",
+        short_name="Pharmacology",
+        category="quantitative_analysis",
+        version="0.1.0",
+        status="implemented",
+        phase="Phase 1",
+        description=(
+            "Instrument-independent dose-response analysis: 12 normalization modes, 3PL/4PL/5PL regression "
+            "with AICc comparison, Relative/Absolute IC50/EC50, IC20/IC90, GI50, TGI, LC50, Gmax, Emax, "
+            "GR50/GRmax/GRinf/GEC50, AUC, plate QC (Z', SSMD, edge effects), biological-replicate statistics, "
+            "and publication exports."
+        ),
+        input_schema={
+            "required_columns": ["compound", "concentration", "response"],
+            "recommended_columns": [
+                "plate_id",
+                "well",
+                "concentration_unit",
+                "control_type",
+                "cell_line",
+                "time_point",
+                "biological_replicate",
+                "technical_replicate",
+            ],
+        },
+        output_schema={
+            "curves": "array<CurveAnalysisResult>",
+            "qc_summary": "PlateQCSummary",
+            "normalized_table_parquet": "string",
+            "metric_definitions": "object",
+        },
+        default_config={
+            "normalization_method": "percent_viability",
+            "subtract_blank": True,
+            "plate_specific_normalization": True,
+            "response_direction": "auto",
+            "model_type": "4pl",
+            "weighting": "none",
+            "robust_loss": "linear",
+            "hill_bounds": [0.2, 6.0],
+            "display_unit": "uM",
+            "bootstrap_n": 100,
+            "random_seed": 42,
+        },
+        api_prefix="/api/pharmacology",
+        frontend_route="/modules/pharmacology",
+        computational_dependencies=[
+            "numpy",
+            "scipy",
+            "polars",
+            "duckdb",
+            "statsmodels",
+            "openpyxl",
+            "matplotlib",
+        ],
+        validation_status="software_verified_synthetic_only",
+    ),
+    # Quantitative Analysis — Future Modules (Planned)
+    ModuleDescriptor(
+        module_id="drug_synergy",
+        display_name="Drug Combination and Synergy Analyzer",
+        short_name="Drug Synergy",
+        category="quantitative_analysis",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 3",
+        description="Bliss independence, Loewe additivity, HSA, and ZIP synergy modeling across combination matrices.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/drug_synergy",
+        computational_dependencies=["numpy", "scipy", "polars"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="assay_qc",
+        display_name="Assay Quality Control",
+        short_name="Assay QC",
+        category="quantitative_analysis",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 3",
+        description="Cross-plate longitudinal QC dashboards, batch variability, control drift, and spatial artifact trending.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/assay_qc",
+        computational_dependencies=["numpy", "scipy", "statsmodels", "polars"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="time_course",
+        display_name="Time-Course Analyzer",
+        short_name="Time Course",
+        category="quantitative_analysis",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 3",
+        description="Kinetic proliferation, Incucyte confluence, cytotoxicity, and longitudinal growth-rate modeling.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/time_course",
+        computational_dependencies=["numpy", "scipy", "polars"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="single_cell_phenotyping",
+        display_name="Single-Cell Phenotyping Studio",
+        short_name="Single-Cell",
+        category="quantitative_analysis",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 4",
+        description="Million-cell Harmony/IN Carta/CellProfiler ingestion, gating, PCA/UMAP/PHATE, clustering, and cell-cycle pharmacology.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/single_cell_phenotyping",
+        computational_dependencies=["polars", "duckdb", "scikit-learn", "umap-learn"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="organoid_intelligence",
+        display_name="Organoid Intelligence",
+        short_name="Organoid Analysis",
+        category="quantitative_analysis",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 5",
+        description="2D/3D organoid segmentation, volume/lumen morphology, live/dead fragmentation, and CTG 3D correlation.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/organoid_intelligence",
+        computational_dependencies=["scikit-image", "zarr", "dask"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="microscopy_image_analysis",
+        display_name="Microscopy Image Analysis",
+        short_name="Image Analysis",
+        category="quantitative_analysis",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 6",
+        description="Chunked/tiled multichannel Z-stack & time-lapse viewer, deconvolution, nuclear/cell segmentation, puncta, and ADC internalization.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/microscopy_image_analysis",
+        computational_dependencies=["tifffile", "zarr", "dask", "scikit-image", "cellpose"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="elispot_analyzer",
+        display_name="ELISpot Analyzer",
+        short_name="ELISpot",
+        category="quantitative_analysis",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 6",
+        description="Adapter integrating validated ELISpot well detection, spot segmentation, manual spot editing, and multi-well reporting.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/elispot_analyzer",
+        computational_dependencies=["opencv-python", "scikit-image"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="flow_cytometry",
+        display_name="Flow Cytometry Analyzer",
+        short_name="Flow Cytometry",
+        category="quantitative_analysis",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 6",
+        description="FCS file ingestion, compensation, biexponential gating, population statistics, and dose-response linkage.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/flow_cytometry",
+        computational_dependencies=["numpy", "scipy", "polars"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="western_blot",
+        display_name="Western Blot Analyzer",
+        short_name="Western Blot",
+        category="quantitative_analysis",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 6",
+        description="Lane/band densitometry, loading control normalization, target degradation DC50/Dmax curves, and audit trail.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/western_blot",
+        computational_dependencies=["numpy", "scikit-image"],
+        validation_status="not_implemented",
+    ),
+    # Scientific Intelligence (Planned)
+    ModuleDescriptor(
+        module_id="ai_research_assistant",
+        display_name="AI Research Assistant",
+        short_name="AI Scientist",
+        category="scientific_intelligence",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 7",
+        description="Optional enterprise-approved AI assistant (disabled by default) for structured interpretation grounded in computed results.",
+        input_schema={},
+        output_schema={},
+        default_config={"enabled": False},
+        api_prefix="/api/ai",
+        frontend_route="/planned/ai_research_assistant",
+        computational_dependencies=[],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="moa_explorer",
+        display_name="Mechanism of Action Explorer",
+        short_name="MOA Explorer",
+        category="scientific_intelligence",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 7",
+        description="Cross-assay phenotypic signature comparison and cytotoxic vs cytostatic mechanism classification.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/moa_explorer",
+        computational_dependencies=["scikit-learn"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="experimental_troubleshooter",
+        display_name="Experimental Troubleshooter",
+        short_name="Troubleshooter",
+        category="scientific_intelligence",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 7",
+        description="Rule-based and optional AI-assisted assay QC diagnostics for edge effects, drift, solubility limits, and control failures.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/experimental_troubleshooter",
+        computational_dependencies=[],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="scientific_figure_studio",
+        display_name="Scientific Figure Studio",
+        short_name="Figure Studio",
+        category="scientific_intelligence",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 8",
+        description="Multi-panel publication figure composer with consistent scientific palettes, calibrated scale bars, and editable SVG export.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/scientific_figure_studio",
+        computational_dependencies=["matplotlib"],
+        validation_status="not_implemented",
+    ),
+    ModuleDescriptor(
+        module_id="report_builder",
+        display_name="Report Builder",
+        short_name="Report Builder",
+        category="scientific_intelligence",
+        version="0.0.0",
+        status="planned",
+        phase="Phase 8",
+        description="ELN-compatible scientific reports combining methods, QC, figures, tables, limitations, and user-reviewed narratives.",
+        input_schema={},
+        output_schema={},
+        default_config={},
+        api_prefix=None,
+        frontend_route="/planned/report_builder",
+        computational_dependencies=["openpyxl"],
+        validation_status="not_implemented",
+    ),
+]
+
+
+class ModuleRegistry:
+    """Extensible registry of OncoLab Studio modules."""
+
+    def __init__(self) -> None:
+        self._by_id: dict[str, ModuleDescriptor] = {m.module_id: m for m in _MODULES}
+
+    def list_all(self) -> list[dict[str, Any]]:
+        return [m.model_dump() for m in self._by_id.values()]
+
+    def get(self, module_id: str) -> ModuleDescriptor | None:
+        return self._by_id.get(module_id)
+
+    def register(self, descriptor: ModuleDescriptor) -> None:
+        self._by_id[descriptor.module_id] = descriptor

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://oncolab.local/schemas/metadata_schema.json",
+  "title": "OncoLab Studio Unified Scientific Metadata Schema",
+  "version": "0.1.0",
+  "type": "object",
+  "description": "Shared experimental metadata and biological hierarchy contract across all OncoLab Studio modules.",
+  "properties": {
+    "hierarchy_levels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "research_project",
+          "study",
+          "experiment",
+          "biological_model",
+          "experimental_batch",
+          "plate",
+          "well",
+          "field_of_view",
+          "organoid_or_spheroid",
+          "individual_cell",
+          "subcellular_object",
+          "analysis_run"
+        ]
+      }
+    },
+    "project_id": { "type": "string" },
+    "study_id": { "type": ["string", "null"] },
+    "experiment_id": { "type": "string" },
+    "experiment_date": { "type": ["string", "null"], "format": "date" },
+    "scientist": { "type": ["string", "null"] },
+    "cell_line_or_model": { "type": ["string", "null"] },
+    "tissue_origin": { "type": ["string", "null"] },
+    "genotype": { "type": ["string", "null"] },
+    "passage_number": { "type": ["string", "integer", "null"] },
+    "biological_replicate": { "type": ["string", "integer", "null"] },
+    "technical_replicate": { "type": ["string", "integer", "null"] },
+    "experimental_batch": { "type": ["string", "null"] },
+    "plate_id": { "type": ["string", "null"] },
+    "well_position": { "type": ["string", "null"], "pattern": "^[A-Za-z]{1,2}[0-9]{1,2}$" },
+    "treatment": { "type": ["string", "null"] },
+    "compound_id": { "type": ["string", "null"] },
+    "compound_concentration": { "type": ["number", "null"], "minimum": 0 },
+    "concentration_unit": { "type": ["string", "null"] },
+    "treatment_duration": { "type": ["string", "number", "null"] },
+    "time_point": { "type": ["string", "null"] },
+    "control_type": {
+      "type": ["string", "null"],
+      "enum": ["treatment", "vehicle", "negative", "positive", "blank", "time_zero", null]
+    },
+    "assay_type": { "type": ["string", "null"] },
+    "endpoint": { "type": ["string", "null"] },
+    "instrument": { "type": ["string", "null"] },
+    "analysis_method": { "type": ["string", "null"] },
+    "reagent_lot": { "type": ["string", "null"] },
+    "experimental_notes": { "type": ["string", "null"] },
+    "custom_metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": ["project_id", "experiment_id"]
+}

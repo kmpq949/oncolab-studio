@@ -1,0 +1,50 @@
+{
+  "seed": 2026,
+  "blank_rlu": 500.0,
+  "t0_net_rlu": 25000.0,
+  "vehicle_72h_net_rlu": 100000.0,
+  "fold_growth": 4.0,
+  "doublings": 2.0,
+  "series_truth": {
+    "MDA-MB-231|ONC-101_ATRi": {
+      "true_ic50_uM": 0.12,
+      "hill": 1.35,
+      "bottom_net_rlu": 2500.0
+    },
+    "MDA-MB-231|ONC-204_CDK46i": {
+      "true_ic50_uM": 0.55,
+      "hill": 1.15,
+      "bottom_net_rlu": 25500.0
+    },
+    "MDA-MB-231|ONC-309_Partial": {
+      "true_ic50_uM": 0.4,
+      "hill": 1.25,
+      "bottom_net_rlu": 62000.0
+    },
+    "MDA-MB-231|ONC-412_Inactive": {
+      "true_ic50_uM": 1000.0,
+      "hill": 1.0,
+      "bottom_net_rlu": 99000.0
+    },
+    "MCF-7|ONC-101_ATRi": {
+      "true_ic50_uM": 1.45,
+      "hill": 1.25,
+      "bottom_net_rlu": 4500.0
+    },
+    "MCF-7|ONC-204_CDK46i": {
+      "true_ic50_uM": 0.32,
+      "hill": 1.2,
+      "bottom_net_rlu": 26000.0
+    },
+    "MCF-7|ONC-309_Partial": {
+      "true_ic50_uM": 0.85,
+      "hill": 1.1,
+      "bottom_net_rlu": 68000.0
+    },
+    "MCF-7|ONC-412_Inactive": {
+      "true_ic50_uM": 1000.0,
+      "hill": 1.0,
+      "bottom_net_rlu": 99500.0
+    }
+  }
+}

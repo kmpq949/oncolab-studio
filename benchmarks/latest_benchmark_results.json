@@ -1,0 +1,62 @@
+{
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "python": "3.12.16",
+  "cpu_count": 2,
+  "pharmacology_benchmarks": [
+    {
+      "rows": 800,
+      "plates": 10,
+      "series_fitted": 8,
+      "csv_size_mb": 0.07,
+      "parquet_size_mb": 0.01,
+      "ingest_to_parquet_sec": 0.243,
+      "duckdb_search_page_ms": 61.02,
+      "matched_rows_sample": 160,
+      "pharmacology_fit_sec": 1.167,
+      "process_rss_mb": 300.1
+    },
+    {
+      "rows": 4000,
+      "plates": 50,
+      "series_fitted": 8,
+      "csv_size_mb": 0.33,
+      "parquet_size_mb": 0.04,
+      "ingest_to_parquet_sec": 0.528,
+      "duckdb_search_page_ms": 84.29,
+      "matched_rows_sample": 800,
+      "pharmacology_fit_sec": 2.543,
+      "process_rss_mb": 309.8
+    },
+    {
+      "rows": 16000,
+      "plates": 200,
+      "series_fitted": 8,
+      "csv_size_mb": 1.32,
+      "parquet_size_mb": 0.15,
+      "ingest_to_parquet_sec": 1.992,
+      "duckdb_search_page_ms": 107.72,
+      "matched_rows_sample": 3200,
+      "pharmacology_fit_sec": 9.057,
+      "process_rss_mb": 347.5
+    }
+  ],
+  "large_parquet_duckdb_benchmarks": [
+    {
+      "rows": 100000,
+      "parquet_size_mb": 1.57,
+      "parquet_write_sec": 0.378,
+      "duckdb_search_page_ms": 375.8,
+      "matched_rows": 2000,
+      "process_rss_mb": 359.3
+    },
+    {
+      "rows": 500000,
+      "parquet_size_mb": 7.7,
+      "parquet_write_sec": 2.117,
+      "duckdb_search_page_ms": 911.55,
+      "matched_rows": 10000,
+      "process_rss_mb": 396.1
+    }
+  ]
+}
+
