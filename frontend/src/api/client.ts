@@ -431,4 +431,60 @@ export const api = {
     a.remove();
     URL.revokeObjectURL(url);
   },
+
+  // Phase 9: Experimental Planner, Antibody Panel, Time-Course, Flow Cytometry, Western Blot
+  plannerPower: (body: Record<string, any>) =>
+    apiJson<any>('/api/experimental-planner/power', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  plannerTimeline: (body: Record<string, any>) =>
+    apiJson<any>('/api/experimental-planner/timeline', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  antibodyPanelEvaluate: (body: Record<string, any>) =>
+    apiJson<any>('/api/antibody-panel/evaluate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  timeCourseRunSynthetic: (body: { config?: Record<string, any>; seed?: number } = {}) =>
+    apiJson<any>('/api/time-course/run-synthetic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  timeCourseUploadCsv: (file: File) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    return apiJson<any>('/api/time-course/upload-csv', { method: 'POST', body: fd });
+  },
+  flowRunSynthetic: (body: { config?: Record<string, any>; seed?: number } = {}) =>
+    apiJson<any>('/api/flow-cytometry/run-synthetic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  flowUploadFcs: (file: File, params: { apply_compensation?: boolean; cofactor?: number } = {}) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('apply_compensation', String(params.apply_compensation ?? true));
+    fd.append('cofactor', String(params.cofactor ?? 150.0));
+    return apiJson<any>('/api/flow-cytometry/upload-fcs', { method: 'POST', body: fd });
+  },
+  westernRunSynthetic: (body: { config?: Record<string, any>; seed?: number } = {}) =>
+    apiJson<any>('/api/western-blot/run-synthetic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  westernUploadBlot: (file: File, nLanes = 8) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('n_lanes', String(nLanes));
+    return apiJson<any>('/api/western-blot/upload-blot', { method: 'POST', body: fd });
+  },
 };

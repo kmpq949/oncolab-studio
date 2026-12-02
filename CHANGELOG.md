@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.0.0] — Enterprise In Vitro Oncology Research Suite (Phase 9 — All 19 Modules Active)
+
+### Added — Phase 9 Scientific Modules
+- **Experimental Planner** (`backend/modules/experimental_planner/`, `ExperimentalPlannerView.tsx`): Exact SciPy non-central t/F statistical power & biological-replicate sample-size calculator (`two_sample_t`, `paired_t`, `one_way_anova`, `two_proportion`) and QC-gated assay protocol timeline builder
+- **Antibody Panel Designer** (`backend/modules/antibody_panel/`, `AntibodyPanelView.tsx`): Multiplex IF & flow cytometry fluorophore database, skewed emission spectra curves, pairwise spectral spillover matrix, laser-line availability audit, antigen-density vs brightness pairing check, and host-species secondary-antibody cross-reactivity detection
+- **Time-Course Analyzer** (`backend/modules/time_course/`, `TimeCourseView.tsx`): 96h Incucyte live-cell confluence kinetics, exponential & Verhulst logistic growth fitting, doubling time (`Td`), time-integrated kinetic AUC, time-resolved `GR(t)`, and kinetic 4PL pharmacology
+- **Flow Cytometry Analyzer** (`backend/modules/flow_cytometry/`, `FlowCytometryView.tsx`): Pure-Python binary FCS 2.0/3.0/3.1 parser & FCS 3.0 writer, exact linear `$SPILLOVER` matrix compensation, biexponential `arcsinh` transformation, hierarchical debris/singlet/quadrant gating, MFI statistics, `.fcs` upload, and 4PL apoptosis `EC50`
+- **Western Blot Analyzer** (`backend/modules/western_blot/`, `WesternBlotView.tsx`): Raw-pixel lane/band densitometry, flanking local background subtraction, saturation pixel audit, housekeeping loading-control normalization, blot image upload, and PROTAC `DC50` / `Dmax` curves
+
+### Added — Enterprise Packaging, SBOM & Qualification
+- Windows x64 PyInstaller bundle spec & PowerShell builder (`packaging/oncolab_studio.spec`, `packaging/build_windows_standalone.ps1`)
+- Hardened non-root enterprise `packaging/Dockerfile`, localhost-bound `packaging/docker-compose.yml`, and Domino Data Lab `packaging/domino/app.sh`
+- Automated CycloneDX 1.5 SBOM generator (`packaging/generate_sbom.py` → `packaging/sbom-cyclonedx.json`)
+- Institutional IQ/OQ/PQ Qualification Protocol template (`validation/IQ_OQ_PQ_PROTOCOL.md`) and analytical reference cross-validation harness (`validation/run_cross_validation_reference.py` → `validation/cross_validation_summary.json`)
+
 ## [0.8.0] — Full Research Suite (Phases 5–8, Research Evaluation Release)
 
 ### Added — Phase 5 (Organoid Intelligence)

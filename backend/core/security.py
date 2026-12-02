@@ -26,6 +26,7 @@ ALLOWED_UPLOAD_EXTENSIONS = {
     ".png",
     ".jpg",
     ".jpeg",
+    ".fcs",
 }
 MUTATING_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 

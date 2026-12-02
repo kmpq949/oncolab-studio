@@ -1,6 +1,6 @@
-# OncoLab Studio v0.8.0 — User Guide
+# OncoLab Studio v1.0.0 — User Guide
 
-> **Research Use Only (RUO)**: OncoLab Studio `v0.8.0 — Full Research Suite (Phases 0–8)` is an evaluation research release. It is not validated for GxP, GLP, GMP, FDA 21 CFR Part 11, or clinical diagnostic use.
+> **Research Use Only (RUO)**: OncoLab Studio `v1.0.0 — Enterprise In Vitro Oncology Research Suite (Phases 0–9)` is an evaluation research release. It is not validated for GxP, GLP, GMP, FDA 21 CFR Part 11, or clinical diagnostic use.
 
 ## 1. Quick Start (5 Minutes)
 
@@ -79,5 +79,14 @@
 
 - **Scientific Figure Studio**: Compose `1×1`, `1×2`, `2×2`, or `2×3` multi-panel figures with bold **A/B/C/D** labels and colorblind-safe palettes (`OncoLab Teal`, `Okabe-Ito`, `Nature Muted`) directly from saved workspace runs, and export editable **SVG**, **PDF**, **PNG**, or **TIFF** (150–600 DPI).
 - **Report Builder**: Combine project metadata, scientist-reviewed biological narrative, quantitative summary tables, embedded composite figures, methods, RUO disclaimers, and SHA-256 audit trails into downloadable **`.docx`**, **`.pdf`**, **`.html`**, **`.xlsx`**, or **`.md`** ELN packages.
+
+## 10. Phase 9 — Experimental Planner, Antibody Panel, Time-Course, Flow Cytometry & Western Blot
+
+- **Experimental Planner**: Compute exact required independent biological replicates (`n` per group) for Two-Sample t-test, Paired t-test, One-Way ANOVA, or Two-Proportion designs, inspect the interactive power curve, and generate QC-gated bench protocol timelines.
+- **Antibody Panel Designer**: Configure multiplex IF or flow cytometry markers, inspect simulated emission curves and pairwise spectral spillover heatmaps, and resolve channel collisions, missing laser lines, brightness-pairing mismatches, and indirect secondary host-species conflicts before ordering reagents.
+- **Time-Course Analyzer**: Run the 96-hour Incucyte kinetic study or import a kinetic CSV to extract vehicle doubling time (`Td`), Verhulst logistic growth parameters, kinetic AUC, and time-resolved `GR(t)` separating cytotoxic vs cytostatic drugs.
+- **Flow Cytometry Analyzer**: Upload standard binary **`.fcs`** (FCS 2.0/3.0/3.1) files or run the 6-dose Annexin V / PI apoptosis study with `$SPILLOVER` matrix compensation, biexponential `arcsinh` scatter gating, MFI statistics, and 4PL apoptosis `EC50`.
+- **Western Blot Analyzer**: Upload a chemiluminescent blot `.tif`/`.png` or run the PROTAC degradation study to quantify lane/band IOD with flanking local background subtraction, saturation auditing, β-Actin normalization, and 4PL **`DC50`** / **`Dmax`**.
+
 
 

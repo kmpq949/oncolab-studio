@@ -34,10 +34,13 @@ import {
 import { api } from './api/client';
 import type { AnalysisRun, ModuleDescriptor, Project, WorkspaceTab } from './types/oncolab';
 import { AdminViews, PlannedModuleView } from './views/AdminAndPlannedViews';
+import { AntibodyPanelView } from './views/AntibodyPanelView';
 import { AssayQCView } from './views/AssayQCView';
 import { DashboardView } from './views/DashboardView';
 import { ELISpotView } from './views/ELISpotView';
+import { ExperimentalPlannerView } from './views/ExperimentalPlannerView';
 import { FigureStudioView } from './views/FigureStudioView';
+import { FlowCytometryView } from './views/FlowCytometryView';
 import { IntelligenceView } from './views/IntelligenceView';
 import { LabCalculatorView } from './views/LabCalculatorView';
 import { MicroscopyView } from './views/MicroscopyView';
@@ -47,6 +50,8 @@ import { PlateDesignerView } from './views/PlateDesignerView';
 import { ReportBuilderView } from './views/ReportBuilderView';
 import { SingleCellView } from './views/SingleCellView';
 import { SynergyView } from './views/SynergyView';
+import { TimeCourseView } from './views/TimeCourseView';
+import { WesternBlotView } from './views/WesternBlotView';
 import { WorkspaceViews } from './views/WorkspaceViews';
 
 interface NavItem {
@@ -84,18 +89,16 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
         badge: 'v0.2',
       },
       {
-        id: 'planned_experimental_planner',
+        id: 'experimental_planner',
         label: 'Experimental Planner',
         icon: <Calendar className="w-4 h-4" />,
-        plannedModuleId: 'experimental_planner',
-        badge: 'Planned',
+        badge: 'v1.0',
       },
       {
-        id: 'planned_antibody_panel_designer',
+        id: 'antibody_panel_designer',
         label: 'Antibody Panel Designer',
         icon: <Layers className="w-4 h-4" />,
-        plannedModuleId: 'antibody_panel_designer',
-        badge: 'Planned',
+        badge: 'v1.0',
       },
     ],
   },
@@ -121,11 +124,10 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
         badge: 'v0.3',
       },
       {
-        id: 'planned_time_course',
+        id: 'time_course',
         label: 'Time-Course Analyzer',
         icon: <Clock className="w-4 h-4" />,
-        plannedModuleId: 'time_course',
-        badge: 'Planned',
+        badge: 'v1.0',
       },
       {
         id: 'single_cell_phenotyping',
@@ -152,18 +154,16 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
         badge: 'v0.6',
       },
       {
-        id: 'planned_flow_cytometry',
+        id: 'flow_cytometry',
         label: 'Flow Cytometry Analyzer',
         icon: <BarChart3 className="w-4 h-4" />,
-        plannedModuleId: 'flow_cytometry',
-        badge: 'Planned',
+        badge: 'v1.0',
       },
       {
-        id: 'planned_western_blot',
+        id: 'western_blot',
         label: 'Western Blot Analyzer',
         icon: <FlaskConical className="w-4 h-4" />,
-        plannedModuleId: 'western_blot',
-        badge: 'Planned',
+        badge: 'v1.0',
       },
     ],
   },
@@ -325,12 +325,17 @@ export default function App() {
       universal_pharmacology: 'pharmacology',
       smart_plate_designer: 'plate_designer',
       laboratory_calculator: 'lab_calculator',
+      experimental_planner: 'experimental_planner',
+      antibody_panel_designer: 'antibody_panel_designer',
       drug_synergy: 'drug_synergy',
       assay_qc: 'assay_qc',
+      time_course: 'time_course',
       single_cell_phenotyping: 'single_cell_phenotyping',
       organoid_intelligence: 'organoid_intelligence',
       microscopy_image_analysis: 'microscopy_image_analysis',
       elispot_analyzer: 'elispot_analyzer',
+      flow_cytometry: 'flow_cytometry',
+      western_blot: 'western_blot',
       ai_research_assistant: 'ai_research_assistant',
       moa_explorer: 'moa_explorer',
       experimental_troubleshooter: 'experimental_troubleshooter',
@@ -422,7 +427,7 @@ export default function App() {
             className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 border border-amber-200 dark:border-amber-800"
             data-testid="ruo-badge"
           >
-            Research Use Only · v0.8.0
+            Research Use Only · v1.0.0
           </span>
           <button
             type="button"
@@ -616,6 +621,26 @@ export default function App() {
             {activeTab.view === 'scientific_figure_studio' && <FigureStudioView />}
 
             {activeTab.view === 'report_builder' && <ReportBuilderView />}
+
+            {activeTab.view === 'experimental_planner' && (
+              <ExperimentalPlannerView darkMode={darkMode} />
+            )}
+
+            {activeTab.view === 'antibody_panel_designer' && (
+              <AntibodyPanelView darkMode={darkMode} />
+            )}
+
+            {activeTab.view === 'time_course' && (
+              <TimeCourseView darkMode={darkMode} onRefreshWorkspace={refreshSummary} />
+            )}
+
+            {activeTab.view === 'flow_cytometry' && (
+              <FlowCytometryView darkMode={darkMode} onRefreshWorkspace={refreshSummary} />
+            )}
+
+            {activeTab.view === 'western_blot' && (
+              <WesternBlotView darkMode={darkMode} onRefreshWorkspace={refreshSummary} />
+            )}
 
             {activeTab.view === 'planned' && (
               <PlannedModuleView

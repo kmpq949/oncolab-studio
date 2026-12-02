@@ -210,6 +210,27 @@ def test_end_to_end_15_step_browser_workflow() -> None:
                     page.get_by_test_id("report-export-docx").click()
                 assert dl_docx.value.suggested_filename.endswith(".docx")
 
+                # Phase 9: Experimental Planner, Antibody Panel, Time-Course, Flow Cytometry & Western Blot
+                page.get_by_test_id("nav-experimental_planner").click()
+                page.get_by_test_id("planner-power-btn").click()
+                page.get_by_test_id("planner-power-results").wait_for(timeout=15000)
+
+                page.get_by_test_id("nav-antibody_panel_designer").click()
+                page.get_by_test_id("panel-evaluate-btn").click()
+                page.get_by_test_id("panel-results").wait_for(timeout=15000)
+
+                page.get_by_test_id("nav-time_course").click()
+                page.get_by_test_id("timecourse-run-btn").click()
+                page.get_by_test_id("timecourse-results").wait_for(timeout=25000)
+
+                page.get_by_test_id("nav-flow_cytometry").click()
+                page.get_by_test_id("flow-run-btn").click()
+                page.get_by_test_id("flow-results").wait_for(timeout=30000)
+
+                page.get_by_test_id("nav-western_blot").click()
+                page.get_by_test_id("western-run-btn").click()
+                page.get_by_test_id("western-results").wait_for(timeout=25000)
+
                 browser.close()
         finally:
             proc.terminate()

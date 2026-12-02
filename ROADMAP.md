@@ -47,7 +47,8 @@ OncoLab Studio is developed sequentially to guarantee scientific accuracy, repro
 - Multi-panel publication figure composer (`backend/modules/figure_studio/`) supporting `1×1`, `1×2`, `2×2`, `2×3` layouts, bold A/B/C/D labels, colorblind-safe palettes, calibrated microscopy overlays, and editable SVG/PDF/PNG/TIFF export (150–600 DPI)
 - ELN-compatible Report Builder (`backend/modules/report_builder/`) exporting HTML, Microsoft Word (`.docx`), multi-page PDF, Excel (`.xlsx`), and Markdown (`.md`) with embedded figures, RUO notices, methods, and SHA-256 audit trails
 
-## Phase 9 — Enterprise Release, Remaining Assay Adapters & Formal Validation (`Planned`)
-- Remaining explicitly labeled **Planned** modules: Flow Cytometry Analyzer (FCS), Western Blot Analyzer, Time-Course Analyzer, Experimental Planner, Antibody Panel Designer
-- Standalone Windows x64 signed installer (`PyInstaller` / `Briefcase` / `MSIX`), Domino Data Lab & container deployment templates
-- Formal cross-validation against GraphPad Prism and real bench oncology datasets, SBOM automation, penetration testing, and institutional IQ/OQ/PQ documentation
+## Phase 9 — Enterprise Release, Remaining Modules & Qualification Templates (`v1.0.0` — Implemented)
+- All 5 remaining scientific modules implemented: Experimental Planner (`backend/modules/experimental_planner/`), Antibody Panel Designer (`backend/modules/antibody_panel/`), Time-Course Analyzer (`backend/modules/time_course/`), Flow Cytometry Analyzer (`backend/modules/flow_cytometry/`), and Western Blot Analyzer (`backend/modules/western_blot/`)
+- Standalone Windows x64 PyInstaller specification & PowerShell builder (`packaging/oncolab_studio.spec`, `packaging/build_windows_standalone.ps1`), hardened non-root Docker/Compose (`packaging/Dockerfile`, `packaging/docker-compose.yml`), Domino Data Lab launcher (`packaging/domino/app.sh`), and automated CycloneDX 1.5 SBOM (`packaging/generate_sbom.py`, `packaging/sbom-cyclonedx.json`)
+- Analytical reference cross-validation harness (`validation/run_cross_validation_reference.py`) and institutional IQ/OQ/PQ protocol template (`validation/IQ_OQ_PQ_PROTOCOL.md`)
+- *Institutional PQ (Real-Data Sign-Off)*: Head-to-head real-data comparison against GraphPad Prism, `GRmetrics`, `SynergyFinder`, and institutional instrumentation remains an institutional PQ step prior to any regulated adoption.

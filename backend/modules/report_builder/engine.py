@@ -141,6 +141,40 @@ def _summarize_runs_table(runs_with_results: list[tuple[dict[str, Any], dict[str
                         "Quality / Notes": f"Plate Z'={res.get('z_prime')}",
                     }
                 )
+        elif mod == "time_course":
+            veh = res.get("vehicle_summary", {})
+            rows.append(
+                {
+                    "Run": rname,
+                    "Module": "Time-Course",
+                    "Entity": f"{len(res.get('series', []))} Kinetic Series",
+                    "Primary Metric": f"Vehicle Td: {veh.get('doubling_time_h')} h",
+                    "Secondary Metric": f"k_ctrl={veh.get('growth_rate_k_per_h')} h^-1",
+                    "Quality / Notes": f"Vehicle R²={veh.get('r_squared')}",
+                }
+            )
+        elif mod == "flow_cytometry":
+            rows.append(
+                {
+                    "Run": rname,
+                    "Module": "Flow Cytometry",
+                    "Entity": f"{len(res.get('samples', []))} FCS Samples",
+                    "Primary Metric": f"Apoptosis EC50: {res.get('apoptosis_ec50_display')}",
+                    "Secondary Metric": f"Compensated={res.get('config', {}).get('apply_compensation')}",
+                    "Quality / Notes": "Biexponential arcsinh + Singlet gating",
+                }
+            )
+        elif mod == "western_blot":
+            rows.append(
+                {
+                    "Run": rname,
+                    "Module": "Western Blot",
+                    "Entity": f"{res.get('config', {}).get('compound_name', 'PROTAC')} ({res.get('config', {}).get('target_name', 'Target')})",
+                    "Primary Metric": f"DC50: {res.get('dc50_display')}",
+                    "Secondary Metric": f"Dmax (obs): {res.get('dmax_observed_pct')}%",
+                    "Quality / Notes": f"Loading CV={res.get('loading_control_cv_pct')}%, SatPx={res.get('saturated_pixels')}",
+                }
+            )
     return rows
 
 

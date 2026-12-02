@@ -38,8 +38,11 @@ def test_full_api_lifecycle_exports_and_reproducibility(tmp_path: Path) -> None:
     assert by_id["experimental_troubleshooter"]["status"] == "implemented"
     assert by_id["scientific_figure_studio"]["status"] == "implemented"
     assert by_id["report_builder"]["status"] == "implemented"
-    assert by_id["flow_cytometry"]["status"] == "planned"
-    assert by_id["western_blot"]["status"] == "planned"
+    assert by_id["experimental_planner"]["status"] == "implemented"
+    assert by_id["antibody_panel_designer"]["status"] == "implemented"
+    assert by_id["time_course"]["status"] == "implemented"
+    assert by_id["flow_cytometry"]["status"] == "implemented"
+    assert by_id["western_blot"]["status"] == "implemented"
 
     # Load synthetic oncology example (creates Project, Study, Experiment, Assay + Plate Map Merge, Baseline Run)
     ex = client.post("/api/pharmacology/load-example")

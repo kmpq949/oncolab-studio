@@ -1,7 +1,7 @@
 [project]
 name = "oncolab-studio"
-version = "0.8.0"
-description = "OncoLab Studio — AI-Assisted In Vitro Research Suite (v0.8.0 Phases 0-8, Research Use Only)"
+version = "1.0.0"
+description = "OncoLab Studio — AI-Assisted In Vitro Research Suite (v1.0.0 Full Suite Phases 0-9, Research Use Only)"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
 dependencies = [

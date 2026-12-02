@@ -81,7 +81,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-tealbrand-600 dark:text-tealbrand-200">
               <span>Research Workspace</span>
               <span className="px-2 py-0.5 rounded-full bg-tealbrand-100 dark:bg-tealbrand-900/60 text-tealbrand-700 dark:text-tealbrand-200">
-                v0.8.0 — Phases 0–8 Active
+                v1.0.0 — Full Research Suite Active
               </span>
             </div>
             <h1 className="text-2xl font-bold text-navybrand-800 dark:text-white tracking-tight">

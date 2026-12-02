@@ -1,16 +1,22 @@
-# Packaging & Enterprise Deployment Requirements — OncoLab Studio v0.1.0
+# Packaging & Enterprise Deployment Guide — OncoLab Studio v1.0.0
 
-## Current Release (v0.1.0 — Source-Based Installation)
+## 1. Local Source Installation (Windows / Linux / macOS — No Admin Required)
 
-OncoLab Studio `v0.1.0 — Pharmacology Foundation` ships as a verified source-based local installation with pinned lock files (`uv.lock` and `frontend/package-lock.json`) and zero-admin Windows scripts (`scripts/install_windows.bat`, `scripts/install_windows.ps1`, `Start-OncoLabStudio.bat`).
+OncoLab Studio `v1.0.0` ships with pinned dependency lockfiles (`uv.lock`, `packaging/requirements-locked.txt`, `frontend/package-lock.json`) and zero-admin Windows launchers (`scripts/install_windows.bat`, `scripts/install_windows.ps1`, `Start-OncoLabStudio.bat`).
 
-## Remaining Requirements for Standalone Windows x64 Executable (Phase 9)
+## 2. Standalone Windows x64 Bundle (`PyInstaller`)
 
-Packaging into a single signed Windows executable (`OncoLabStudio-Setup-x64.exe` / MSIX) is deferred to Phase 9 and requires:
+Included in `packaging/`:
+- `packaging/oncolab_studio.spec` — PyInstaller specification bundling FastAPI, all 19 scientific modules, `frontend/dist`, `examples/`, and `shared/`.
+- `packaging/build_windows_standalone.ps1` — Reproducible PowerShell build pipeline (frontend SPA build → locked env + CycloneDX SBOM → automated tests → PyInstaller bundle → SHA-256 manifest).
 
-1. **Windows x64 Build Runner**: Building `PyInstaller` / `Inno Setup` bundles natively on Windows x64 (cross-compiling native wheels for `scipy`, `polars`, `duckdb`, and `pyarrow` from Linux is unsupported).
-2. **Code Signing Certificate**: Institutional EV/OV Authenticode signing certificate so Windows Defender SmartScreen and corporate AppLocker/WDAC allow execution without admin overrides.
-3. **SBOM & Vulnerability Gate**: Automated CycloneDX SBOM generation (`cyclonedx-py`, `cyclonedx-npm`) plus `pip-audit` and `npm audit` CI verification on every release tag.
-4. **Enterprise Deployment Templates**:
-   - **Domino Data Lab**: `app.sh` binding `uvicorn` behind Domino's authenticated reverse proxy (`--port 8888`, respecting `ONCOLAB_DATA_DIR`).
-   - **Approved Container**: Multi-stage non-root Dockerfile with pinned base images for internal intranet deployment behind corporate SSO.
+> **Note**: Compiling native Windows x64 wheels (`scipy`, `polars`, `duckdb`, `pyarrow`, `scikit-image`) must execute on a Windows x64 build host; corporate Authenticode code signing requires an institutional EV/OV certificate for SmartScreen / AppLocker approval.
+
+## 3. Hardened Enterprise Container & Domino Data Lab Deployment
+
+- **Container (`packaging/Dockerfile` & `packaging/docker-compose.yml`)**: Multi-stage Node 22 + Python 3.12 non-root (`uid 10001`) image with read-only app filesystem, localhost-only port binding (`127.0.0.1:8765`), and persistent `/data` volume.
+- **Domino Data Lab (`packaging/domino/app.sh`)**: Launches `uvicorn` behind Domino's authenticated reverse proxy on port `8888`, preserving `ONCOLAB_DATA_DIR`, RUO banners, zero telemetry, and AI-disabled-by-default defaults.
+
+## 4. Software Bill of Materials (CycloneDX 1.5 SBOM)
+
+Run `PYTHONPATH=. uv run python packaging/generate_sbom.py` to regenerate `packaging/sbom-cyclonedx.json` covering all pinned Python and npm runtime components.

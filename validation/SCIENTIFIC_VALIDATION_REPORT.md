@@ -1,6 +1,6 @@
-# Scientific Verification & Validation Report — OncoLab Studio v0.8.0
+# Scientific Verification & Validation Report — OncoLab Studio v1.0.0
 
-> **Release**: `OncoLab Studio v0.8.0 — Full Research Suite (Phases 0–8)`  
+> **Release**: `OncoLab Studio v1.0.0 — Enterprise In Vitro Oncology Research Suite (Phases 0–9)`  
 > **Designation**: Research Use Only (RUO) — Evaluation Release  
 > **Critical Distinction**: This report documents **automated software verification** against deterministic synthetic ground truth and analytical mathematical benchmarks. Synthetic verification alone does **not** establish scientific validation on real laboratory datasets or regulatory (GxP / 21 CFR Part 11) compliance.
 
@@ -95,11 +95,23 @@ Executed via `PYTHONPATH=. uv run python benchmarks/benchmark_pharmacology.py` o
 
 ---
 
-## 6. Scientific Validation Status & Remaining Real-Data Work
+## 6. Phase 9 Software Verification & Reference Cross-Validation (`SV-32` through `SV-36`)
 
-- **Current Validation Status**: `software_verified_synthetic_only`
-- **Outstanding Scientific Validation Requirements**:
+| Criterion | Module / Deliverable | Verification Scope | Automated Test | Status |
+|---|---|---|---|---|
+| `SV-32` | Experimental Planner | Exact two-sample t (`d=1.5, α=0.05, 80% power → n=9`), paired t, one-way ANOVA, two-proportion power, and protocol timeline generation | `tests/scientific/test_phase9_validation.py::test_sv32_experimental_planner_power_and_protocol` | **PASS** |
+| `SV-33` | Antibody Panel Designer | Spectral spillover matrix, channel collision (`FITC`+`AF488`), missing laser line, brightness pairing, and multiplex IF host-species conflict detection | `tests/scientific/test_phase9_validation.py::test_sv33_antibody_panel_spectral_spillover_and_conflicts` | **PASS** |
+| `SV-34` | Time-Course Analyzer | 96h Incucyte doubling time recovery (`Td`), cytotoxic (`GR < -0.15`) vs cytostatic (`GR ≈ 0`) separation, logistic fit, and kinetic AUC 4PL | `tests/scientific/test_phase9_validation.py::test_sv34_time_course_doubling_time_and_cytotoxic_vs_cytostatic_gr` | **PASS** |
+| `SV-35` | Flow Cytometry Analyzer | Binary FCS 3.0 write→parse round-trip, exact `$SPILLOVER` matrix compensation (eliminating 20% FITC→PE bleed), singlet/quadrant gating, apoptosis `EC50`, `.fcs` upload API | `tests/scientific/test_phase9_validation.py::test_sv35_flow_cytometry_fcs30_binary_compensation_and_ec50` | **PASS** |
+| `SV-36` | Western Blot Analyzer + SBOM + Cross-Validation | PROTAC `DC50` & `Dmax` recovery, loading-control `%CV < 15%`, 0 saturated pixels, blot TIFF upload, CycloneDX 1.5 SBOM (`66 Python + 11 npm`), analytical `CV-01`..`CV-04` | `tests/scientific/test_phase9_validation.py::test_sv36_western_blot_protac_dc50_and_upload_and_enterprise_packaging` | **PASS** |
+
+---
+
+## 7. Scientific Validation Status & Remaining Institutional PQ Work
+
+- **Current Validation Status**: `software_verified_synthetic_only` (supplemented by closed-form analytical reference cross-validation `validation/cross_validation_summary.json` and institutional `validation/IQ_OQ_PQ_PROTOCOL.md`)
+- **Outstanding Institutional Real-Data PQ Requirements**:
   1. Head-to-head comparison against **GraphPad Prism** (v10+) on ≥25 real pharmaceutical CTG, CTG-3D, and HCI plates (confirming `|ΔpIC50| <= 0.05`).
   2. Cross-validation of `GR50`, `GRmax`, `GRinf`, and `GEC50` against Hafner et al. `GRmetrics`, and of Bliss/Loewe/HSA/ZIP against `SynergyFinder` on real oncology combination screens.
-  3. Evaluation of single-cell gating, 3D organoid segmentation, 5D microscopy deconvolution/foci, and ELISpot plate quantification on real institutional bench datasets (Harmony, IN Carta, Opera Phenix, EVOS M7000, CellProfiler).
+  3. Evaluation of single-cell gating, 3D organoid segmentation, 5D microscopy deconvolution/foci, EVOS M7000 ELISpot, FCS 3.0/3.1 flow cytometry, and chemiluminescent Western blot `DC50` curves on real institutional bench datasets.
 

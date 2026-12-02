@@ -1,21 +1,21 @@
 # OncoLab Studio — AI-Assisted In Vitro Research Suite
 
-> **Release**: `OncoLab Studio v0.8.0 — Full Research Suite (Phases 0–8)` (Research Evaluation Release)  
+> **Release**: `OncoLab Studio v1.0.0 — Enterprise In Vitro Oncology Research Suite (Phases 0–9)` (Research Evaluation Release)  
 > **Designation**: **Research Use Only (RUO)**. Not validated for GxP, GLP, GMP, FDA 21 CFR Part 11, or clinical diagnostic use.  
 > **Licensing**: No public open-source license has been automatically assigned; licensing and enterprise distribution remain under institutional control.
 
-OncoLab Studio is a modular, local-first scientific research platform engineered for pharmaceutical and biotechnology bench scientists performing in vitro oncology research, drug discovery, assay development, high-content phenotyping, 3D organoid imaging, ELISpot, and quantitative pharmacology.
+OncoLab Studio is a modular, local-first scientific research platform engineered for pharmaceutical and biotechnology bench scientists performing in vitro oncology research, drug discovery, assay development, high-content phenotyping, 3D organoid imaging, ELISpot, flow cytometry, Western blot densitometry, and quantitative pharmacology.
 
 ---
 
-## Implemented in v0.8.0 (Phases 0 – 8)
+## Implemented in v1.0.0 (Phases 0 – 9 — All 19 Scientific Modules Active)
 
 ### Phase 0 — Platform Foundation
 - **Desktop-Style Scientific Web Shell**: React 18 + TypeScript + Vite + Tailwind CSS with Light & Dark modes, multi-tab analysis workspace, context-sensitive help, and visible Research Use Only designation.
 - **Unified Scientific Project System**: SQLite WAL metadata store + compressed Parquet datasets + immutable read-only raw originals (SHA-256 checksummed) + audit trail + self-contained `.zip` project archive export & reopen.
 - **Universal Data Import Engine**: CSV, TSV, Excel (`.xlsx`), Parquet, raw 8×12 / 16×24 microplate matrices, separate experimental plate map merging, interactive column mapping, validation reports without silent discarding, reusable templates, and server-side DuckDB/Polars paginated virtualized tables (designed for >1 GB datasets).
 - **Asynchronous Job & Caching Framework**: Configurable ThreadPool worker execution with live progress reporting, cooperative cancellation, local result caching, and crash recovery.
-- **Declarative Module Registry**: Cleanly distinguishes 14 active Phases 1–8 modules from explicitly labeled **Planned** future modules (Flow Cytometry, Western Blot, Time-Course, Experimental Planner, Antibody Panel Designer).
+- **Declarative Module Registry**: Registers all 19 scientific modules across Experimental Design, Quantitative Analysis, and Scientific Intelligence with transparent `software_verified_synthetic_only` validation metadata.
 - **Enterprise Local-First Security**: Binds strictly to `127.0.0.1`, rejects non-localhost `Origin` headers (`HTTP 403`), enforces symlink-safe path containment (`validate_safe_path`), supports optional `ONCOLAB_AUTH_TOKEN`, zero external CDN/telemetry, and AI strictly disabled by default.
 
 ### Phase 1 — Universal Pharmacology Analyzer
@@ -51,6 +51,14 @@ OncoLab Studio is a modular, local-first scientific research platform engineered
 ### Phase 8 — Scientific Figure Studio & Report Builder
 - **Scientific Figure Studio**: Multi-panel publication figure composer (`1×1`, `1×2`, `2×2`, `2×3`) with bold **A/B/C/D** labels, colorblind-safe palettes (`OncoLab Teal`, `Okabe-Ito`, `Nature Muted`), calibrated microscopy overlays, and editable SVG, PDF, PNG, and TIFF exports (150–600 DPI).
 - **ELN-Compatible Report Builder**: Reproducible study reports exporting self-contained HTML, Microsoft Word (`.docx` via `python-docx`), multi-page PDF, Excel (`.xlsx`), and Markdown (`.md`) with embedded composite figures, methods, RUO banner, scientist narrative, and full SHA-256 audit trails.
+
+### Phase 9 — Remaining Assay Modules, Enterprise Packaging & Formal Validation Templates
+- **Experimental Planner**: Exact SciPy non-central t/F statistical power & biological-replicate sample-size analysis (`two_sample_t`, `paired_t`, `one_way_anova`, `two_proportion`) plus structured day-by-day bench protocol timelines with QC gates.
+- **Antibody Panel Designer**: Multiplex IF & flow cytometry spectral overlap matrix, skewed emission curve overlays, laser-line availability checks, antigen-density vs brightness pairing audit, and host-species secondary-antibody cross-reactivity detection.
+- **Time-Course Analyzer**: Live-cell Incucyte confluence kinetics, exponential & Verhulst logistic growth fitting, exact doubling time (`Td`), kinetic AUC, time-resolved `GR(t)`, and kinetic dose-response 4PL fitting.
+- **Flow Cytometry Analyzer**: Pure-Python binary FCS 2.0/3.0/3.1 file parser & FCS 3.0 writer, exact linear spillover compensation (`$SPILLOVER`), biexponential `arcsinh` transformation, hierarchical debris/singlet/quadrant gating, MFI statistics, and 4PL apoptosis `EC50`.
+- **Western Blot Analyzer**: Raw-pixel lane/band densitometry, flanking local background subtraction, saturation pixel audit, loading-control normalization (`Target / β-Actin`), and PROTAC target-degradation `DC50` & `Dmax` curves.
+- **Enterprise Packaging, SBOM & IQ/OQ/PQ**: PyInstaller Windows x64 bundle spec (`packaging/oncolab_studio.spec`, `packaging/build_windows_standalone.ps1`), hardened non-root `Dockerfile` & `docker-compose.yml`, Domino Data Lab `packaging/domino/app.sh`, automated CycloneDX 1.5 SBOM (`packaging/generate_sbom.py` → `packaging/sbom-cyclonedx.json`), institutional `validation/IQ_OQ_PQ_PROTOCOL.md`, and analytical cross-validation harness (`validation/run_cross_validation_reference.py`).
 
 ---
 

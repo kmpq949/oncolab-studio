@@ -1,0 +1,40 @@
+{
+  "software_version": "1.0.0",
+  "timestamp": "2026-12-02T04:43:47.067996+00:00",
+  "validation_scope": "analytical_reference_cross_validation",
+  "all_passed": true,
+  "checks": [
+    {
+      "id": "CV-01",
+      "name": "4PL Exact Analytical Recovery (Prism Equivalent)",
+      "expected": 0.25,
+      "observed": 0.25,
+      "abs_log10_error": 0.0,
+      "passed": true
+    },
+    {
+      "id": "CV-02",
+      "name": "Hafner GR Analytical Identity (1 vs 2 Doublings)",
+      "expected": 0.414214,
+      "observed": 0.414214,
+      "abs_error": 0.0,
+      "passed": true
+    },
+    {
+      "id": "CV-03",
+      "name": "Two-Sample t Power Analysis (d=1.5, alpha=0.05, power=0.80)",
+      "expected_n_per_group": 9,
+      "observed_n_per_group": 9,
+      "achieved_power": 0.8476,
+      "passed": true
+    },
+    {
+      "id": "CV-04",
+      "name": "FCS 3.0 Binary Round-Trip & Exact Spillover Unmixing",
+      "expected_mfi": 10155.9,
+      "observed_mfi": 10155.9,
+      "abs_error": 0.017,
+      "passed": true
+    }
+  ]
+}
