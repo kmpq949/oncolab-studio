@@ -1,6 +1,6 @@
-# OncoLab Studio v0.1.0 — User Guide
+# OncoLab Studio v0.8.0 — User Guide
 
-> **Research Use Only (RUO)**: OncoLab Studio `v0.1.0 — Pharmacology Foundation` is an evaluation research release. It is not validated for GxP, GLP, GMP, FDA 21 CFR Part 11, or clinical diagnostic use.
+> **Research Use Only (RUO)**: OncoLab Studio `v0.8.0 — Full Research Suite (Phases 0–8)` is an evaluation research release. It is not validated for GxP, GLP, GMP, FDA 21 CFR Part 11, or clinical diagnostic use.
 
 ## 1. Quick Start (5 Minutes)
 
@@ -53,4 +53,31 @@
 
 - Supports **Revvity Harmony**, **Molecular Devices IN Carta**, **CellProfiler**, and generic single-cell CSV/Parquet tables.
 - Click **Load Synthetic HCI Study (5,280 Cells)** to inspect **PCA** or **Markov Diffusion Manifold (PHATE-operator)** embeddings, K-Means/GMM clustering (Silhouette + Shannon entropy), **vehicle-calibrated 2N/4N cell-cycle classification** (`Sub-G1`, `G1`, `S`, `G2/M`, `Polyploid`), stacked dose-shift bars, and **biological-replicate-aware subpopulation pharmacology** (strictly aggregating to well/replicate level before 4PL fitting).
+
+## 6. Phase 5 — Organoid Intelligence
+
+- Click **Run Synthetic PDO-CRC Study** or upload a calibrated 2D/3D `.tif`/`.png` organoid image.
+- Quantifies watershed-segmented organoid count, calibrated equivalent diameter (µm), spherical/voxel volume (µm³), lumen-positive percentage, live/dead viability, rim-vs-core biomarker penetration ratio, fragmentation index, 4PL organoid pharmacology, and paired **CellTiter-Glo 3D** Pearson/Spearman correlation with calibrated `100 µm` scale-bar overlays.
+
+## 7. Phase 6 — Microscopy Image Analysis & ELISpot Analyzer
+
+- **Microscopy Image Analysis**:
+  - Click **Run Synthetic 5D Z-Stack** or upload a TIFF / OME-TIFF file (`defusedxml` parses `PhysicalSizeX/Z` and `LensNA` safely).
+  - Toggle white top-hat background correction, Z-projection (`max`, `mean`, `middle`), and physics-calibrated **Richardson-Lucy deconvolution**. Fluorescence intensities and Pearson/Manders colocalization are strictly extracted from unmodified raw pixel arrays.
+  - Review per-cell γH2AX DNA damage foci and cytoplasmic-vs-membrane ADC internalization ratios, and click **Exclude Cell** to create an audited manual exclusion record.
+- **ELISpot Analyzer (SpotSight EVOS M7000 Compatible)**:
+  - Click **Run 24-Well PBMC IFN-γ Plate** or upload individual well images (auto-parses EVOS M7000 filenames such as `Plate01_A01f00d0.TIF` and `r02c08`).
+  - Select chromogenic stain preset (`BCIP/NBT`, `AEC`, `TMB`, `Grayscale`), inspect circular membrane ROI overlays, fiber rejection counts, donor-matched `Net SFU / 10^6 cells`, Stimulation Index (SI), and plate `Z'`.
+
+## 8. Phase 7 — Scientific Intelligence (AI Assistant, MOA Explorer & Troubleshooter)
+
+- **AI Research Assistant & Experimental Plan Structurer**: External AI is strictly **disabled by default** (zero data leaves your workstation). Generate 4-tier grounded run summaries clearly separating (1) Observed Experimental Evidence, (2) Computationally Derived Results, (3) AI-Generated Interpretations, and (4) Hypotheses Requiring Experimental Confirmation, or structure new in vitro assay objectives into reproducible plate/replicate/QC plans.
+- **MOA Explorer**: Aggregates saved Pharmacology, Synergy, Single-Cell, Organoid, and Microscopy runs into a cross-assay phenotypic signature table and Z-score heatmap.
+- **Experimental Troubleshooter**: Runs deterministic rules to surface plate `Z'` failures, high vehicle `%CV`, edge effects, longitudinal drift, missing `T0` controls, steep Hill slopes (`> 3.5`), high-concentration hook rebound, and ELISpot TNTC confluence.
+
+## 9. Phase 8 — Scientific Figure Studio & ELN Report Builder
+
+- **Scientific Figure Studio**: Compose `1×1`, `1×2`, `2×2`, or `2×3` multi-panel figures with bold **A/B/C/D** labels and colorblind-safe palettes (`OncoLab Teal`, `Okabe-Ito`, `Nature Muted`) directly from saved workspace runs, and export editable **SVG**, **PDF**, **PNG**, or **TIFF** (150–600 DPI).
+- **Report Builder**: Combine project metadata, scientist-reviewed biological narrative, quantitative summary tables, embedded composite figures, methods, RUO disclaimers, and SHA-256 audit trails into downloadable **`.docx`**, **`.pdf`**, **`.html`**, **`.xlsx`**, or **`.md`** ELN packages.
+
 

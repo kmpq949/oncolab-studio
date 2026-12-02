@@ -20,6 +20,7 @@ from pydantic import BaseModel, Field
 from backend import __release_name__, __version__
 from backend.ai.provider import get_ai_status
 from backend.api.routes_modules import router as modules_router
+from backend.api.routes_phases5_to_8 import router as phases5_to_8_router
 from backend.core.config import REPO_ROOT, SettingsStore
 from backend.core.logging_utils import configure_logging, get_recent_logs
 from backend.core.security import (
@@ -161,6 +162,7 @@ def create_app(data_dir: Path | None = None) -> FastAPI:
     )
     app.add_middleware(LocalSecurityMiddleware, get_auth_token=lambda: settings_store.auth_token)
     app.include_router(modules_router)
+    app.include_router(phases5_to_8_router)
 
     def _execute_pharmacology(
         req: RunPharmacologyRequest,

@@ -30,8 +30,16 @@ def test_full_api_lifecycle_exports_and_reproducibility(tmp_path: Path) -> None:
     assert by_id["drug_synergy"]["status"] == "implemented"
     assert by_id["assay_qc"]["status"] == "implemented"
     assert by_id["single_cell_phenotyping"]["status"] == "implemented"
-    assert by_id["organoid_intelligence"]["status"] == "planned"
-    assert by_id["microscopy_image_analysis"]["status"] == "planned"
+    assert by_id["organoid_intelligence"]["status"] == "implemented"
+    assert by_id["microscopy_image_analysis"]["status"] == "implemented"
+    assert by_id["elispot_analyzer"]["status"] == "implemented"
+    assert by_id["ai_research_assistant"]["status"] == "implemented"
+    assert by_id["moa_explorer"]["status"] == "implemented"
+    assert by_id["experimental_troubleshooter"]["status"] == "implemented"
+    assert by_id["scientific_figure_studio"]["status"] == "implemented"
+    assert by_id["report_builder"]["status"] == "implemented"
+    assert by_id["flow_cytometry"]["status"] == "planned"
+    assert by_id["western_blot"]["status"] == "planned"
 
     # Load synthetic oncology example (creates Project, Study, Experiment, Assay + Plate Map Merge, Baseline Run)
     ex = client.post("/api/pharmacology/load-example")

@@ -48,6 +48,8 @@ const MODULE_ICONS: Record<string, React.ReactNode> = {
   flow_cytometry: <BarChart3 className="w-6 h-6 text-tealbrand-600 dark:text-tealbrand-200" />,
   western_blot: <FlaskConical className="w-6 h-6 text-tealbrand-600 dark:text-tealbrand-200" />,
   ai_research_assistant: <Brain className="w-6 h-6 text-tealbrand-600 dark:text-tealbrand-200" />,
+  moa_explorer: <FlaskConical className="w-6 h-6 text-tealbrand-600 dark:text-tealbrand-200" />,
+  experimental_troubleshooter: <ShieldCheck className="w-6 h-6 text-tealbrand-600 dark:text-tealbrand-200" />,
   scientific_figure_studio: <BarChart3 className="w-6 h-6 text-tealbrand-600 dark:text-tealbrand-200" />,
   report_builder: <FileText className="w-6 h-6 text-tealbrand-600 dark:text-tealbrand-200" />,
 };
@@ -79,16 +81,16 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-tealbrand-600 dark:text-tealbrand-200">
               <span>Research Workspace</span>
               <span className="px-2 py-0.5 rounded-full bg-tealbrand-100 dark:bg-tealbrand-900/60 text-tealbrand-700 dark:text-tealbrand-200">
-                v0.4.0 — Phases 0–4 Active
+                v0.8.0 — Phases 0–8 Active
               </span>
             </div>
             <h1 className="text-2xl font-bold text-navybrand-800 dark:text-white tracking-tight">
               Design experiments. Analyze data. Discover phenotypes.
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
-              Local-first quantitative oncology analysis platform. Progress from raw assay plates and
-              experimental plate maps to validated 3PL/4PL/5PL pharmacology, NCI-60 GI50/TGI/LC50,
-              Hafner GR50, assay QC, and publication figures — completely offline.
+              Local-first quantitative oncology analysis platform. Progress from plate design and raw
+              assays to validated pharmacology, drug synergy, single-cell phenotyping, 3D organoids,
+              5D microscopy, ELISpot, MOA intelligence, and ELN publication reports — completely offline.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2.5">

@@ -32,21 +32,22 @@ OncoLab Studio is developed sequentially to guarantee scientific accuracy, repro
 ## Phase 4 — Single-Cell Phenotyping (`v0.4.0` — Implemented)
 - High-dimensional Single-Cell Phenotyping Studio (`backend/modules/single_cell/`): Harmony / IN Carta / CellProfiler schema auto-detection, interactive 2D gating over full datasets, PCA & Markov Diffusion Manifold (PHATE-operator) embeddings, K-Means/GMM clustering with Silhouette & Shannon entropy heterogeneity, vehicle-calibrated 2N/4N cell-cycle classification, and biological-replicate-aware subpopulation pharmacology
 
-## Phase 5 — Organoid Intelligence (`Planned`)
-- 2D/3D organoid segmentation, diameter/volume/lumen morphology, live/dead and fragmentation tracking, and CTG 3D correlation
+## Phase 5 — Organoid Intelligence (`v0.5.0` — Implemented)
+- 2D/3D watershed organoid segmentation (`backend/modules/organoid/`), calibrated diameter/volume/lumen morphology, live/dead rim-vs-core biomarker ratio, fragmentation index, organoid-level 4PL pharmacology, and CTG 3D correlation
 
-## Phase 6 — Microscopy Image Analysis & ELISpot Integration (`Planned`)
-- Napari-inspired chunked/tiled Zarr microscopy viewer & analysis pipeline (deconvolution, segmentation, puncta, DNA damage foci, ADC internalization, optional GPU)
-- Integration adapter for validated ELISpot analyzer workflows
+## Phase 6 — Microscopy Image Analysis & ELISpot Integration (`v0.6.0` — Implemented)
+- Canonical 5D `(T, C, Z, Y, X)` TIFF/OME-TIFF (`defusedxml`) microscopy pipeline (`backend/modules/microscopy/`): white top-hat background correction, Gaussian/Median denoising, physics-calibrated Richardson-Lucy deconvolution, watershed nuclear segmentation, LoG γH2AX DNA damage foci, unmodified raw-pixel Pearson/Manders colocalization, ADC internalization ratio, and audited manual cell exclusions
+- SpotSight EVOS M7000-compatible ELISpot Analyzer (`backend/modules/elispot/`): filename-to-well mapping, circular membrane ROI, Beer-Lambert OD presets (`BCIP_NBT`, `AEC`, `TMB`, `Grayscale`), watershed spot splitting + dust-fiber rejection, audited manual `+Add`/`−Remove` spot overrides, donor-matched `Net SFU/10^6`, SI, and plate `Z'`
 
-## Phase 7 — Scientific Intelligence (`Planned`)
-- Authorized enterprise AI provider integration (Azure OpenAI, approved internal endpoints, local LLMs) — disabled by default
-- Structured interpretation grounded strictly in computed outputs, experimental troubleshooting, MOA explorer, and draft method/result narratives
+## Phase 7 — Scientific Intelligence (`v0.7.0` — Implemented)
+- Local-first deterministic AI Research Assistant & Experimental Plan Structurer (`backend/modules/intelligence/`), strictly disabled by default with optional enterprise LLM endpoint hook and 4-tier evidence separation
+- Cross-assay Mechanism of Action (MOA) Explorer (phenotypic signature matrix & Z-score heatmap) and rule-based Experimental Troubleshooter (plate QC, edge effects, drift, T0 checks, steep Hill, hook rebound, ELISpot TNTC)
 
-## Phase 8 — Scientific Figure Studio & Report Builder (`Planned`)
-- Multi-panel publication figure composer with calibrated microscopy scale bars and editable SVG export
-- ELN-compatible Word, PDF, HTML, and Excel scientific report builder
+## Phase 8 — Scientific Figure Studio & Report Builder (`v0.8.0` — Implemented)
+- Multi-panel publication figure composer (`backend/modules/figure_studio/`) supporting `1×1`, `1×2`, `2×2`, `2×3` layouts, bold A/B/C/D labels, colorblind-safe palettes, calibrated microscopy overlays, and editable SVG/PDF/PNG/TIFF export (150–600 DPI)
+- ELN-compatible Report Builder (`backend/modules/report_builder/`) exporting HTML, Microsoft Word (`.docx`), multi-page PDF, Excel (`.xlsx`), and Markdown (`.md`) with embedded figures, RUO notices, methods, and SHA-256 audit trails
 
-## Phase 9 — Enterprise Release & Formal Validation (`Planned`)
+## Phase 9 — Enterprise Release, Remaining Assay Adapters & Formal Validation (`Planned`)
+- Remaining explicitly labeled **Planned** modules: Flow Cytometry Analyzer (FCS), Western Blot Analyzer, Time-Course Analyzer, Experimental Planner, Antibody Panel Designer
 - Standalone Windows x64 signed installer (`PyInstaller` / `Briefcase` / `MSIX`), Domino Data Lab & container deployment templates
 - Formal cross-validation against GraphPad Prism and real bench oncology datasets, SBOM automation, penetration testing, and institutional IQ/OQ/PQ documentation

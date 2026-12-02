@@ -1,21 +1,21 @@
 # OncoLab Studio — AI-Assisted In Vitro Research Suite
 
-> **Release**: `OncoLab Studio v0.4.0 — Pharmacology, Plate Design, Synergy, QC & Single-Cell Suite` (Research Evaluation Release)  
+> **Release**: `OncoLab Studio v0.8.0 — Full Research Suite (Phases 0–8)` (Research Evaluation Release)  
 > **Designation**: **Research Use Only (RUO)**. Not validated for GxP, GLP, GMP, FDA 21 CFR Part 11, or clinical diagnostic use.  
 > **Licensing**: No public open-source license has been automatically assigned; licensing and enterprise distribution remain under institutional control.
 
-OncoLab Studio is a modular, local-first scientific research platform engineered for pharmaceutical and biotechnology bench scientists performing in vitro oncology research, drug discovery, assay development, high-content phenotyping, and quantitative pharmacology.
+OncoLab Studio is a modular, local-first scientific research platform engineered for pharmaceutical and biotechnology bench scientists performing in vitro oncology research, drug discovery, assay development, high-content phenotyping, 3D organoid imaging, ELISpot, and quantitative pharmacology.
 
 ---
 
-## Implemented in v0.4.0 (Phases 0 – 4)
+## Implemented in v0.8.0 (Phases 0 – 8)
 
 ### Phase 0 — Platform Foundation
 - **Desktop-Style Scientific Web Shell**: React 18 + TypeScript + Vite + Tailwind CSS with Light & Dark modes, multi-tab analysis workspace, context-sensitive help, and visible Research Use Only designation.
 - **Unified Scientific Project System**: SQLite WAL metadata store + compressed Parquet datasets + immutable read-only raw originals (SHA-256 checksummed) + audit trail + self-contained `.zip` project archive export & reopen.
 - **Universal Data Import Engine**: CSV, TSV, Excel (`.xlsx`), Parquet, raw 8×12 / 16×24 microplate matrices, separate experimental plate map merging, interactive column mapping, validation reports without silent discarding, reusable templates, and server-side DuckDB/Polars paginated virtualized tables (designed for >1 GB datasets).
 - **Asynchronous Job & Caching Framework**: Configurable ThreadPool worker execution with live progress reporting, cooperative cancellation, local result caching, and crash recovery.
-- **Declarative Module Registry**: Cleanly distinguishes active Phases 1–4 modules from explicitly labeled **Planned** future modules (Phases 5–8).
+- **Declarative Module Registry**: Cleanly distinguishes 14 active Phases 1–8 modules from explicitly labeled **Planned** future modules (Flow Cytometry, Western Blot, Time-Course, Experimental Planner, Antibody Panel Designer).
 - **Enterprise Local-First Security**: Binds strictly to `127.0.0.1`, rejects non-localhost `Origin` headers (`HTTP 403`), enforces symlink-safe path containment (`validate_safe_path`), supports optional `ONCOLAB_AUTH_TOKEN`, zero external CDN/telemetry, and AI strictly disabled by default.
 
 ### Phase 1 — Universal Pharmacology Analyzer
@@ -35,6 +35,22 @@ OncoLab Studio is a modular, local-first scientific research platform engineered
 
 ### Phase 4 — Single-Cell Phenotyping Studio
 - **Single-Cell Phenotyping Studio**: Harmony, IN Carta, and CellProfiler schema auto-detection; interactive 2D gating evaluated over full datasets; PCA & Markov Diffusion Manifold (PHATE-operator) 2D embeddings; K-Means & GMM clustering with Silhouette and Shannon entropy heterogeneity; vehicle-calibrated 2N/4N cell-cycle classification (`Sub-G1`, `G1`, `S`, `G2/M`, `Polyploid`); and biological-replicate-aware subpopulation pharmacology.
+
+### Phase 5 — Organoid Intelligence
+- **Organoid Intelligence**: 2D/3D watershed organoid segmentation, calibrated diameter (µm), spherical/voxel volume (µm³), lumen detection, live/dead viability, rim-vs-core biomarker penetration ratio, fragmentation index, organoid-level 4PL pharmacology, and paired CellTiter-Glo 3D Pearson/Spearman correlation with calibrated µm scale-bar overlays.
+
+### Phase 6 — Microscopy Image Analysis & ELISpot Analyzer
+- **Microscopy Image Analysis**: Canonical 5D `(T, C, Z, Y, X)` TIFF/OME-TIFF reader (`defusedxml` metadata parsing), white top-hat background correction, Gaussian/Median denoising, physics-calibrated Richardson-Lucy deconvolution, watershed nuclear segmentation, LoG γH2AX DNA damage foci, unmodified raw-pixel Pearson/Manders colocalization, ADC cytoplasmic internalization ratio, and audited manual cell exclusions.
+- **ELISpot Analyzer (SpotSight EVOS M7000 Compatible)**: EVOS M7000 & generic filename-to-well mapping (`A01`–`H12`), automatic circular membrane ROI detection, Beer-Lambert colorimetric OD presets (`BCIP_NBT`, `AEC`, `TMB`, `Grayscale`), illumination background correction, watershed spot splitting with dust-fiber circularity rejection, audited manual `+ Add` / `− Remove` spot overrides, donor-matched `Net SFU / 10^6 cells`, Stimulation Index, and plate `Z'`.
+
+### Phase 7 — Scientific Intelligence
+- **AI Research Assistant & Experimental Plan Structurer**: Strictly disabled by default (zero external egress). Operates 100% locally with deterministic 4-tier evidence separation (`Observed Experimental Evidence`, `Computationally Derived Results`, `AI-Generated Interpretations`, `Hypotheses Requiring Confirmation`) plus an optional enterprise LLM gateway hook when explicitly configured.
+- **Mechanism of Action (MOA) Explorer**: Cross-assay compound phenotypic signature matrix and interactive Z-score heatmap aggregating saved Pharmacology, Drug Synergy, Single-Cell, Organoid, and Microscopy runs.
+- **Experimental Troubleshooter**: Rule-based diagnostics catching low/negative `Z'`, high vehicle `%CV`, edge effects, longitudinal drift, missing `T0` controls, unusually steep Hill slopes, high-dose hook rebound, and ELISpot TNTC confluence.
+
+### Phase 8 — Scientific Figure Studio & Report Builder
+- **Scientific Figure Studio**: Multi-panel publication figure composer (`1×1`, `1×2`, `2×2`, `2×3`) with bold **A/B/C/D** labels, colorblind-safe palettes (`OncoLab Teal`, `Okabe-Ito`, `Nature Muted`), calibrated microscopy overlays, and editable SVG, PDF, PNG, and TIFF exports (150–600 DPI).
+- **ELN-Compatible Report Builder**: Reproducible study reports exporting self-contained HTML, Microsoft Word (`.docx` via `python-docx`), multi-page PDF, Excel (`.xlsx`), and Markdown (`.md`) with embedded composite figures, methods, RUO banner, scientist narrative, and full SHA-256 audit trails.
 
 ---
 

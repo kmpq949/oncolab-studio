@@ -1,6 +1,6 @@
-# Scientific Verification & Validation Report — OncoLab Studio v0.1.0
+# Scientific Verification & Validation Report — OncoLab Studio v0.8.0
 
-> **Release**: `OncoLab Studio v0.1.0 — Pharmacology Foundation`  
+> **Release**: `OncoLab Studio v0.8.0 — Full Research Suite (Phases 0–8)`  
 > **Designation**: Research Use Only (RUO) — Evaluation Release  
 > **Critical Distinction**: This report documents **automated software verification** against deterministic synthetic ground truth and analytical mathematical benchmarks. Synthetic verification alone does **not** establish scientific validation on real laboratory datasets or regulatory (GxP / 21 CFR Part 11) compliance.
 
@@ -76,15 +76,30 @@ Executed via `PYTHONPATH=. uv run python benchmarks/benchmark_pharmacology.py` o
 | `SV-20` | Drug Synergy Analyzer | Ground-truth Synergistic (`δ > +10` across Bliss/Loewe/HSA/ZIP), Sham Additive (`|δ_Loewe| < 4.0`), Antagonistic (`δ < -10`), inter-replicate `r > 0.95` | `tests/scientific/test_phase2_3_4_validation.py::test_phase3_synergy_bliss_loewe_hsa_zip_ground_truth` | **PASS** |
 | `SV-21` | Cross-Plate Assay QC | Shewhart control limits, Spearman downward vehicle drift (`rho < -0.9`, `p < 0.05`), Kruskal-Wallis batch shift (`p < 0.01`), composite spatial Z-heatmap | `tests/scientific/test_phase2_3_4_validation.py::test_phase3_cross_plate_longitudinal_qc_drift_and_batch_detection` | **PASS** |
 | `SV-22` | Single-Cell Phenotyping | Harmony/IN Carta/CellProfiler schema detection, full-dataset 2D gating, Diffusion Manifold + K-Means silhouette, vehicle-calibrated 2N peak, bio-replicate-aware Sub-G1 `EC50` | `tests/scientific/test_phase2_3_4_validation.py::test_phase4_single_cell_phenotyping_gating_cell_cycle_and_bio_replicate_pharmacology` | **PASS** |
-| `SV-23` | Full Browser E2E (Phases 0–4) | Headless Chromium workflow exercising Pharmacology, Plate Designer handoff, Lab Calculator, Drug Synergy, Longitudinal QC, and Single-Cell Studio with 0 console/page errors | `tests/end_to_end/test_browser_workflow.py::test_end_to_end_15_step_browser_workflow` | **PASS** |
+| `SV-23` | Full Browser E2E (Phases 0–8) | Headless Chromium workflow exercising Pharmacology, Plate Designer handoff, Lab Calculator, Drug Synergy, Longitudinal QC, Single-Cell, Organoid, Microscopy, ELISpot, Intelligence, Figure Studio, and Report Builder (`.docx` download) with 0 console/page errors | `tests/end_to_end/test_browser_workflow.py::test_end_to_end_15_step_browser_workflow` | **PASS** |
 
 ---
 
-## 5. Scientific Validation Status & Remaining Real-Data Work
+## 5. Phase 5–8 Software Verification Results (`SV-24` through `SV-31`)
+
+| Criterion | Module | Verification Scope | Automated Test | Status |
+|---|---|---|---|---|
+| `SV-24` | Organoid Intelligence | Watershed segmentation, lumen detection (`lumen_positive_pct > 0`), dose-dependent diameter shrinkage & fragmentation increase, 4PL organoid IC50 recovery, Image-vs-CTG-3D Pearson `r > 0.85`, TIFF upload API | `tests/scientific/test_phase5_to_8_validation.py::test_sv24_organoid_segmentation_morphology_and_ctg3d_correlation` | **PASS** |
+| `SV-25` | Microscopy Image Analysis | Safe `defusedxml` OME-TIFF metadata parsing (`PhysicalSizeX/Z`, `LensNA`), canonical 5D `(T,C,Z,Y,X)`, physics-calibrated RL deconvolution, unmodified raw-pixel intensity & Pearson/Manders colocalization, γH2AX foci, ADC internalization ratio `> 1.0`, audited manual cell exclusion | `tests/scientific/test_phase5_to_8_validation.py::test_sv25_microscopy_ome_tiff_deconvolution_foci_and_manual_exclusion` | **PASS** |
+| `SV-26` | ELISpot Analyzer | EVOS M7000 filename-to-well parser, circular membrane ROI, Beer-Lambert OD (`BCIP_NBT`), dust-fiber circularity rejection, audited manual `+Add`/`−Remove` spot edits, donor-matched `Net SFU/10^6`, SI, and plate `Z' > 0.5` | `tests/scientific/test_phase5_to_8_validation.py::test_sv26_elispot_evos_parser_fiber_rejection_manual_edits_and_zprime` | **PASS** |
+| `SV-27` | AI Research Assistant & Plan Structurer | AI strictly disabled by default (`ai_enabled=False`, `ai_invoked=False`), deterministic 4-tier evidence separation, experimental plan structuring with model & T0 detection | `tests/scientific/test_phase5_to_8_validation.py::test_sv27_to_sv29_scientific_intelligence_ai_guardrails_moa_and_troubleshooter` | **PASS** |
+| `SV-28` | MOA Explorer | Cross-assay phenotypic signature matrix across Pharmacology, Synergy, Organoid, Microscopy & ELISpot runs separating Synergistic, Antagonistic, Cytotoxic, Cytostatic & DDR classes | `tests/scientific/test_phase5_to_8_validation.py::test_sv28_sv30_sv31_full_api_pipeline_moa_figure_studio_and_reports` | **PASS** |
+| `SV-29` | Experimental Troubleshooter | Deterministic detection of negative `Z'`, high vehicle `%CV`, edge effects, steep Hill slope (`> 3.5`), and high-concentration hook rebound | `tests/scientific/test_phase5_to_8_validation.py::test_sv27_to_sv29_scientific_intelligence_ai_guardrails_moa_and_troubleshooter` | **PASS** |
+| `SV-30` | Scientific Figure Studio | Multi-panel `2×2` publication figure composition with live PNG preview and valid editable `SVG`, `PDF`, `PNG`, and `TIFF` binary exports | `tests/scientific/test_phase5_to_8_validation.py::test_sv28_sv30_sv31_full_api_pipeline_moa_figure_studio_and_reports` | **PASS** |
+| `SV-31` | Report Builder | ELN-compatible HTML, `.docx` (verified via `python-docx` RUO notice & tables), multi-page `.pdf`, multi-sheet `.xlsx` (verified via `openpyxl`), and `.md` exports | `tests/scientific/test_phase5_to_8_validation.py::test_sv28_sv30_sv31_full_api_pipeline_moa_figure_studio_and_reports` | **PASS** |
+
+---
+
+## 6. Scientific Validation Status & Remaining Real-Data Work
 
 - **Current Validation Status**: `software_verified_synthetic_only`
 - **Outstanding Scientific Validation Requirements**:
   1. Head-to-head comparison against **GraphPad Prism** (v10+) on ≥25 real pharmaceutical CTG, CTG-3D, and HCI plates (confirming `|ΔpIC50| <= 0.05`).
   2. Cross-validation of `GR50`, `GRmax`, `GRinf`, and `GEC50` against Hafner et al. `GRmetrics`, and of Bliss/Loewe/HSA/ZIP against `SynergyFinder` on real oncology combination screens.
-  3. Evaluation of single-cell gating and cell-cycle classification on real Revvity Harmony / Molecular Devices IN Carta / CellProfiler datasets exceeding 1 GB.
+  3. Evaluation of single-cell gating, 3D organoid segmentation, 5D microscopy deconvolution/foci, and ELISpot plate quantification on real institutional bench datasets (Harmony, IN Carta, Opera Phenix, EVOS M7000, CellProfiler).
 

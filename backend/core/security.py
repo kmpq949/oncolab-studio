@@ -21,6 +21,11 @@ ALLOWED_UPLOAD_EXTENSIONS = {
     ".parquet",
     ".json",
     ".zip",
+    ".tif",
+    ".tiff",
+    ".png",
+    ".jpg",
+    ".jpeg",
 }
 MUTATING_METHODS = {"POST", "PUT", "PATCH", "DELETE"}
 

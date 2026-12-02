@@ -55,12 +55,18 @@ describe('OncoLab Studio Shell', () => {
     );
 
     render(<App />);
-    expect(screen.getByTestId('ruo-badge')).toHaveTextContent('Research Use Only');
+    expect(screen.getByTestId('ruo-badge')).toHaveTextContent('Research Use Only · v0.8.0');
     expect(screen.getByText('OncoLab Studio')).toBeInTheDocument();
     expect(screen.getByText('Experimental Design')).toBeInTheDocument();
     expect(screen.getByText('Quantitative Analysis')).toBeInTheDocument();
     expect(screen.getByText('Scientific Intelligence')).toBeInTheDocument();
     expect(screen.getByText('Administration')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-organoid_intelligence')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-microscopy_image_analysis')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-elispot_analyzer')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-moa_explorer')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-scientific_figure_studio')).toBeInTheDocument();
+    expect(screen.getByTestId('nav-report_builder')).toBeInTheDocument();
 
     await waitFor(() => {
       expect(screen.getByText('Universal Pharmacology Analyzer')).toBeInTheDocument();

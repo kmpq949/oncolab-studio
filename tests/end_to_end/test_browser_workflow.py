@@ -171,6 +171,45 @@ def test_end_to_end_15_step_browser_workflow() -> None:
                 page.get_by_test_id("sc-load-example-btn").click()
                 page.get_by_test_id("sc-total-cells").wait_for(timeout=30000)
 
+                # Phase 5: Organoid Intelligence
+                page.get_by_test_id("nav-organoid_intelligence").click()
+                page.get_by_test_id("organoid-run-btn").click()
+                page.get_by_test_id("organoid-results").wait_for(timeout=30000)
+
+                # Phase 6A: Microscopy Image Analysis
+                page.get_by_test_id("nav-microscopy_image_analysis").click()
+                page.get_by_test_id("microscopy-run-btn").click()
+                page.get_by_test_id("microscopy-results").wait_for(timeout=30000)
+
+                # Phase 6B: ELISpot Analyzer
+                page.get_by_test_id("nav-elispot_analyzer").click()
+                page.get_by_test_id("elispot-run-btn").click()
+                page.get_by_test_id("elispot-results").wait_for(timeout=30000)
+
+                # Phase 7: Scientific Intelligence (AI Assistant + MOA Explorer + Troubleshooter)
+                page.get_by_test_id("nav-ai_research_assistant").click()
+                page.get_by_test_id("intel-assistant-btn").click()
+                page.get_by_test_id("intel-assistant-results").wait_for(timeout=15000)
+                page.get_by_test_id("intel-tab-moa").click()
+                page.get_by_test_id("intel-moa-btn").click()
+                page.get_by_test_id("intel-moa-results").wait_for(timeout=15000)
+                page.get_by_test_id("intel-tab-troubleshooter").click()
+                page.get_by_test_id("intel-troubleshoot-btn").click()
+                page.get_by_test_id("intel-troubleshoot-results").wait_for(timeout=15000)
+
+                # Phase 8A: Scientific Figure Studio
+                page.get_by_test_id("nav-scientific_figure_studio").click()
+                page.get_by_test_id("figure-compose-btn").click()
+                page.get_by_test_id("figure-preview").wait_for(timeout=25000)
+
+                # Phase 8B: Report Builder & DOCX Download
+                page.get_by_test_id("nav-report_builder").click()
+                page.get_by_test_id("report-generate-btn").click()
+                page.get_by_test_id("report-preview").wait_for(timeout=25000)
+                with page.expect_download() as dl_docx:
+                    page.get_by_test_id("report-export-docx").click()
+                assert dl_docx.value.suggested_filename.endswith(".docx")
+
                 browser.close()
         finally:
             proc.terminate()

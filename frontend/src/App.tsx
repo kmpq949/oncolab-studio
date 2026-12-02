@@ -36,9 +36,15 @@ import type { AnalysisRun, ModuleDescriptor, Project, WorkspaceTab } from './typ
 import { AdminViews, PlannedModuleView } from './views/AdminAndPlannedViews';
 import { AssayQCView } from './views/AssayQCView';
 import { DashboardView } from './views/DashboardView';
+import { ELISpotView } from './views/ELISpotView';
+import { FigureStudioView } from './views/FigureStudioView';
+import { IntelligenceView } from './views/IntelligenceView';
 import { LabCalculatorView } from './views/LabCalculatorView';
+import { MicroscopyView } from './views/MicroscopyView';
+import { OrganoidView } from './views/OrganoidView';
 import { PharmacologyView } from './views/PharmacologyView';
 import { PlateDesignerView } from './views/PlateDesignerView';
+import { ReportBuilderView } from './views/ReportBuilderView';
 import { SingleCellView } from './views/SingleCellView';
 import { SynergyView } from './views/SynergyView';
 import { WorkspaceViews } from './views/WorkspaceViews';
@@ -128,25 +134,22 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
         badge: 'v0.4',
       },
       {
-        id: 'planned_organoid_intelligence',
+        id: 'organoid_intelligence',
         label: 'Organoid Intelligence',
         icon: <Scan className="w-4 h-4" />,
-        plannedModuleId: 'organoid_intelligence',
-        badge: 'Planned',
+        badge: 'v0.5',
       },
       {
-        id: 'planned_microscopy_image_analysis',
+        id: 'microscopy_image_analysis',
         label: 'Microscopy Image Analysis',
         icon: <Microscope className="w-4 h-4" />,
-        plannedModuleId: 'microscopy_image_analysis',
-        badge: 'Planned',
+        badge: 'v0.6',
       },
       {
-        id: 'planned_elispot_analyzer',
+        id: 'elispot_analyzer',
         label: 'ELISpot Analyzer',
         icon: <Activity className="w-4 h-4" />,
-        plannedModuleId: 'elispot_analyzer',
-        badge: 'Planned',
+        badge: 'v0.6',
       },
       {
         id: 'planned_flow_cytometry',
@@ -168,39 +171,34 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     title: 'Scientific Intelligence',
     items: [
       {
-        id: 'planned_ai_research_assistant',
+        id: 'ai_research_assistant',
         label: 'AI Research Assistant',
         icon: <Brain className="w-4 h-4" />,
-        plannedModuleId: 'ai_research_assistant',
-        badge: 'Planned',
+        badge: 'v0.7',
       },
       {
-        id: 'planned_moa_explorer',
+        id: 'moa_explorer',
         label: 'MOA Explorer',
         icon: <FlaskConical className="w-4 h-4" />,
-        plannedModuleId: 'moa_explorer',
-        badge: 'Planned',
+        badge: 'v0.7',
       },
       {
-        id: 'planned_experimental_troubleshooter',
+        id: 'experimental_troubleshooter',
         label: 'Experimental Troubleshooter',
         icon: <HelpCircle className="w-4 h-4" />,
-        plannedModuleId: 'experimental_troubleshooter',
-        badge: 'Planned',
+        badge: 'v0.7',
       },
       {
-        id: 'planned_scientific_figure_studio',
+        id: 'scientific_figure_studio',
         label: 'Scientific Figure Studio',
         icon: <BarChart3 className="w-4 h-4" />,
-        plannedModuleId: 'scientific_figure_studio',
-        badge: 'Planned',
+        badge: 'v0.8',
       },
       {
-        id: 'planned_report_builder',
+        id: 'report_builder',
         label: 'Report Builder',
         icon: <FileText className="w-4 h-4" />,
-        plannedModuleId: 'report_builder',
-        badge: 'Planned',
+        badge: 'v0.8',
       },
     ],
   },
@@ -330,6 +328,14 @@ export default function App() {
       drug_synergy: 'drug_synergy',
       assay_qc: 'assay_qc',
       single_cell_phenotyping: 'single_cell_phenotyping',
+      organoid_intelligence: 'organoid_intelligence',
+      microscopy_image_analysis: 'microscopy_image_analysis',
+      elispot_analyzer: 'elispot_analyzer',
+      ai_research_assistant: 'ai_research_assistant',
+      moa_explorer: 'moa_explorer',
+      experimental_troubleshooter: 'experimental_troubleshooter',
+      scientific_figure_studio: 'scientific_figure_studio',
+      report_builder: 'report_builder',
     };
     const v = viewMap[moduleId];
     if (!v) {
@@ -416,7 +422,7 @@ export default function App() {
             className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 border border-amber-200 dark:border-amber-800"
             data-testid="ruo-badge"
           >
-            Research Use Only · v0.4.0
+            Research Use Only · v0.8.0
           </span>
           <button
             type="button"
@@ -582,6 +588,34 @@ export default function App() {
             {activeTab.view === 'single_cell_phenotyping' && (
               <SingleCellView darkMode={darkMode} onRefreshWorkspace={refreshSummary} />
             )}
+
+            {activeTab.view === 'organoid_intelligence' && (
+              <OrganoidView darkMode={darkMode} onRefreshWorkspace={refreshSummary} />
+            )}
+
+            {activeTab.view === 'microscopy_image_analysis' && (
+              <MicroscopyView onRefreshWorkspace={refreshSummary} />
+            )}
+
+            {activeTab.view === 'elispot_analyzer' && (
+              <ELISpotView darkMode={darkMode} onRefreshWorkspace={refreshSummary} />
+            )}
+
+            {activeTab.view === 'ai_research_assistant' && (
+              <IntelligenceView initialTab="assistant" darkMode={darkMode} />
+            )}
+
+            {activeTab.view === 'moa_explorer' && (
+              <IntelligenceView initialTab="moa" darkMode={darkMode} />
+            )}
+
+            {activeTab.view === 'experimental_troubleshooter' && (
+              <IntelligenceView initialTab="troubleshooter" darkMode={darkMode} />
+            )}
+
+            {activeTab.view === 'scientific_figure_studio' && <FigureStudioView />}
+
+            {activeTab.view === 'report_builder' && <ReportBuilderView />}
 
             {activeTab.view === 'planned' && (
               <PlannedModuleView

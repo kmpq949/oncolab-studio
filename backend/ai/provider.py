@@ -53,7 +53,7 @@ def get_ai_status(config: AIConfig) -> dict[str, Any]:
         "api_key_present_in_env": key_present,
         "allow_external_transmission": config.allow_external_transmission,
         "require_user_confirmation": config.require_user_confirmation,
-        "phase_status": "Planned (Phase 7) — Configuration shell ready; disabled by default.",
+        "phase_status": "Phase 7 Implemented — Local deterministic intelligence active; external AI strictly disabled by default.",
         "supported_providers": SUPPORTED_PROVIDERS,
         "guardrails": [
             "AI is disabled by default until explicitly enabled by an authorized user.",

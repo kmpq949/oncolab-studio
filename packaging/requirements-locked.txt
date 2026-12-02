@@ -19,6 +19,8 @@ contourpy==1.4.0 ; python_full_version >= '3.12'
     # via matplotlib
 cycler==0.12.1
     # via matplotlib
+defusedxml==0.7.1
+    # via oncolab-studio
 duckdb==1.5.6
     # via oncolab-studio
 et-xmlfile==2.0.0
@@ -35,48 +37,66 @@ httptools==0.9.0
     # via uvicorn
 idna==3.20
     # via anyio
+imageio==2.38.2
+    # via scikit-image
 interface-meta==2.0.1
     # via formulaic
 joblib==1.6.0
     # via scikit-learn
 kiwisolver==1.5.1
     # via matplotlib
+lazy-loader==0.6
+    # via scikit-image
+lxml==6.2.1
+    # via python-docx
 matplotlib==3.11.2
     # via oncolab-studio
 narwhals==2.30.0
     # via
     #   formulaic
     #   scikit-learn
+networkx==3.6.1 ; python_full_version < '3.12'
+    # via scikit-image
+networkx==3.7 ; python_full_version >= '3.12'
+    # via scikit-image
 numpy==2.4.6 ; python_full_version < '3.12'
     # via
     #   contourpy
     #   formulaic
+    #   imageio
     #   matplotlib
     #   oncolab-studio
     #   pandas
     #   patsy
+    #   scikit-image
     #   scikit-learn
     #   scipy
     #   statsmodels
+    #   tifffile
 numpy==2.5.5 ; python_full_version >= '3.12'
     # via
     #   contourpy
     #   formulaic
+    #   imageio
     #   matplotlib
     #   oncolab-studio
     #   pandas
     #   patsy
+    #   scikit-image
     #   scikit-learn
     #   scipy
     #   statsmodels
+    #   tifffile
 openpyxl==3.1.5
     # via oncolab-studio
 opentelemetry-api==1.45.3
     # via fastapi
 packaging==26.4
     # via
+    #   lazy-loader
     #   matplotlib
     #   patsy
+    #   scikit-image
     #   statsmodels
 pandas==2.3.3
     # via
@@ -87,8 +107,10 @@ patsy==1.0.3
     # via statsmodels
 pillow==11.3.0
     # via
+    #   imageio
     #   matplotlib
     #   oncolab-studio
+    #   scikit-image
 polars==1.44.2
     # via oncolab-studio
 polars-runtime-32==1.44.2
@@ -112,6 +134,8 @@ python-dateutil==4.0.0
     # via
     #   matplotlib
     #   pandas
+python-docx==1.2.0
+    # via oncolab-studio
 python-dotenv==1.2.4
     # via
     #   pydantic-settings
@@ -122,18 +146,22 @@ pytz==2026.6
     # via pandas
 pyyaml==6.0.4
     # via uvicorn
+scikit-image==0.26.0
+    # via oncolab-studio
 scikit-learn==1.9.1
     # via oncolab-studio
 scipy==1.17.1 ; python_full_version < '3.12'
     # via
     #   formulaic
     #   oncolab-studio
+    #   scikit-image
     #   scikit-learn
     #   statsmodels
 scipy==1.18.1 ; python_full_version >= '3.12'
     # via
     #   formulaic
     #   oncolab-studio
+    #   scikit-image
     #   scikit-learn
     #   statsmodels
 starlette==1.10.0
@@ -142,6 +170,14 @@ statsmodels==0.15.0
     # via oncolab-studio
 threadpoolctl==3.8.0
     # via scikit-learn
+tifffile==2026.3.3 ; python_full_version < '3.12'
+    # via
+    #   oncolab-studio
+    #   scikit-image
+tifffile==2026.11.26 ; python_full_version >= '3.12'
+    # via
+    #   oncolab-studio
+    #   scikit-image
 typing-extensions==4.16.0
     # via
     #   anyio
@@ -151,6 +187,7 @@ typing-extensions==4.16.0
     #   pydantic
     #   pydantic-core
     #   pydantic-settings
+    #   python-docx
     #   starlette
     #   typing-inspection
 typing-inspection==0.4.5

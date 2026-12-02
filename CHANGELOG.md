@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.8.0] — Full Research Suite (Phases 5–8, Research Evaluation Release)
+
+### Added — Phase 5 (Organoid Intelligence)
+- 2D/3D watershed organoid segmentation (`backend/modules/organoid/`, `OrganoidView.tsx`) with calibrated diameter (µm), spherical/voxel volume (µm³), lumen detection, live/dead viability, rim-vs-core penetration ratio, fragmentation index, 4PL pharmacology, CTG-3D Pearson/Spearman correlation, and TIFF/PNG upload
+
+### Added — Phase 6 (Microscopy Image Analysis & ELISpot Analyzer)
+- Canonical 5D `(T, C, Z, Y, X)` Microscopy Image Analysis (`backend/modules/microscopy/`, `MicroscopyView.tsx`) with safe `defusedxml` OME-TIFF metadata parsing, white top-hat background correction, physics-calibrated Richardson-Lucy deconvolution, watershed nuclear segmentation, LoG γH2AX DNA damage foci, unmodified raw-pixel Pearson/Manders colocalization, ADC internalization ratio, and audited manual cell exclusions
+- SpotSight EVOS M7000-compatible ELISpot Analyzer (`backend/modules/elispot/`, `ELISpotView.tsx`) with filename-to-well parsing, circular membrane ROI detection, Beer-Lambert OD presets (`BCIP_NBT`, `AEC`, `TMB`, `Grayscale`), watershed spot splitting, circularity dust-fiber rejection, audited manual `+Add`/`−Remove` spot overrides, donor-matched `Net SFU/10^6`, Stimulation Index, and plate `Z'`
+
+### Added — Phase 7 (Scientific Intelligence)
+- Enterprise-ready AI Research Assistant & Experimental Plan Structurer (`backend/modules/intelligence/`, `IntelligenceView.tsx`) strictly disabled by default with deterministic 4-tier evidence separation (`Observed`, `Derived`, `AI Interpretation`, `Hypotheses`) and optional guarded enterprise LLM gateway support
+- Cross-assay Mechanism of Action (MOA) Explorer aggregating saved runs into phenotypic signatures and interactive Z-score heatmaps
+- Rule-based Experimental Troubleshooter diagnosing `Z'` failures, high vehicle `%CV`, edge effects, longitudinal drift, missing `T0` baselines, steep Hill slopes, high-dose hook rebound, and ELISpot TNTC confluence
+
+### Added — Phase 8 (Scientific Figure Studio & Report Builder)
+- Multi-panel Scientific Figure Studio (`backend/modules/figure_studio/`, `FigureStudioView.tsx`) supporting `1×1`, `1×2`, `2×2`, `2×3` layouts, bold A/B/C/D labels, colorblind-safe palettes, calibrated microscopy overlays, and editable SVG/PDF/PNG/TIFF export (150–600 DPI)
+- ELN-Compatible Report Builder (`backend/modules/report_builder/`, `ReportBuilderView.tsx`) exporting self-contained HTML, Microsoft Word (`.docx` via `python-docx`), multi-page PDF, Excel (`.xlsx`), and Markdown (`.md`) with RUO banners, embedded composite figures, methods, and SHA-256 audit trails
+
 ## [0.4.0] — Phases 2, 3 & 4 Suite (Research Evaluation Release)
 
 ### Added — Phase 2 (Smart Plate Designer & Laboratory Calculator)

@@ -299,4 +299,136 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
     }),
+
+  // Phase 5: Organoid Intelligence
+  organoidRunSynthetic: (body: { config?: Record<string, any>; seed?: number; project_id?: string } = {}) =>
+    apiJson<any>('/api/organoid/run-synthetic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  organoidSegmentUpload: (file: File, params: { pixel_size_um?: number; min_organoid_diameter_um?: number; threshold_scale?: number } = {}) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    if (params.pixel_size_um !== undefined) fd.append('pixel_size_um', String(params.pixel_size_um));
+    if (params.min_organoid_diameter_um !== undefined) fd.append('min_organoid_diameter_um', String(params.min_organoid_diameter_um));
+    if (params.threshold_scale !== undefined) fd.append('threshold_scale', String(params.threshold_scale));
+    return apiJson<any>('/api/organoid/segment-upload', { method: 'POST', body: fd });
+  },
+
+  // Phase 6A: Microscopy Image Analysis
+  microscopyRunSynthetic: (body: { config?: Record<string, any>; seed?: number; project_id?: string } = {}) =>
+    apiJson<any>('/api/microscopy/run-synthetic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  microscopyAnalyzeUpload: (
+    file: File,
+    params: { apply_deconvolution?: boolean; z_projection?: string; threshold_multiplier?: number; excluded_cell_ids?: number[] } = {},
+  ) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('apply_deconvolution', String(Boolean(params.apply_deconvolution)));
+    fd.append('z_projection', params.z_projection || 'max');
+    fd.append('threshold_multiplier', String(params.threshold_multiplier ?? 1.0));
+    fd.append('excluded_cell_ids_json', JSON.stringify(params.excluded_cell_ids || []));
+    return apiJson<any>('/api/microscopy/analyze-upload', { method: 'POST', body: fd });
+  },
+
+  // Phase 6B: ELISpot Analyzer
+  elispotRunSynthetic: (body: { config?: Record<string, any>; seed?: number; project_id?: string } = {}) =>
+    apiJson<any>('/api/elispot/run-synthetic', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  elispotAnalyzeUpload: (
+    file: File,
+    params: { stain?: string; od_threshold?: number; cells_plated_per_well?: number; manual_edits?: any[] } = {},
+  ) => {
+    const fd = new FormData();
+    fd.append('file', file);
+    fd.append('stain', params.stain || 'BCIP_NBT');
+    fd.append('od_threshold', String(params.od_threshold ?? 0.14));
+    fd.append('cells_plated_per_well', String(params.cells_plated_per_well ?? 250000));
+    fd.append('manual_edits_json', JSON.stringify(params.manual_edits || []));
+    return apiJson<any>('/api/elispot/analyze-upload', { method: 'POST', body: fd });
+  },
+
+  // Phase 7: Scientific Intelligence
+  intelligenceAssistant: (body: { run_id?: string; question?: string } = {}) =>
+    apiJson<any>('/api/intelligence/assistant', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  intelligencePlan: (description: string) =>
+    apiJson<any>('/api/intelligence/plan', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ description }),
+    }),
+  intelligenceMoa: (body: { project_id?: string; run_ids?: string[] } = {}) =>
+    apiJson<any>('/api/intelligence/moa', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  intelligenceTroubleshoot: (body: { run_id?: string } = {}) =>
+    apiJson<any>('/api/intelligence/troubleshoot', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+
+  // Phase 8A: Scientific Figure Studio
+  figureStudioCompose: (body: { project_id?: string; run_ids?: string[]; config?: Record<string, any>; download?: boolean }) =>
+    apiJson<any>('/api/figure-studio/compose', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, download: false }),
+    }),
+  figureStudioDownload: async (body: { project_id?: string; run_ids?: string[]; config: Record<string, any> }, filename: string) => {
+    const resp = await fetch('/api/figure-studio/compose', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, download: true }),
+    });
+    if (!resp.ok) throw new Error(`Figure export failed (HTTP ${resp.status})`);
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  },
+
+  // Phase 8B: Report Builder
+  reportGeneratePreview: (body: { project_id?: string; run_ids?: string[]; config: Record<string, any> }) =>
+    apiJson<any>('/api/reports/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, download: false }),
+    }),
+  reportDownload: async (body: { project_id?: string; run_ids?: string[]; config: Record<string, any> }, filename: string) => {
+    const resp = await fetch('/api/reports/generate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, download: true }),
+    });
+    if (!resp.ok) throw new Error(`Report export failed (HTTP ${resp.status})`);
+    const blob = await resp.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  },
 };
