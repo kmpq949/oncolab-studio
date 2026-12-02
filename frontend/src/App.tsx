@@ -34,8 +34,13 @@ import {
 import { api } from './api/client';
 import type { AnalysisRun, ModuleDescriptor, Project, WorkspaceTab } from './types/oncolab';
 import { AdminViews, PlannedModuleView } from './views/AdminAndPlannedViews';
+import { AssayQCView } from './views/AssayQCView';
 import { DashboardView } from './views/DashboardView';
+import { LabCalculatorView } from './views/LabCalculatorView';
 import { PharmacologyView } from './views/PharmacologyView';
+import { PlateDesignerView } from './views/PlateDesignerView';
+import { SingleCellView } from './views/SingleCellView';
+import { SynergyView } from './views/SynergyView';
 import { WorkspaceViews } from './views/WorkspaceViews';
 
 interface NavItem {
@@ -61,18 +66,16 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
     title: 'Experimental Design',
     items: [
       {
-        id: 'planned_smart_plate_designer',
+        id: 'plate_designer',
         label: 'Smart Plate Designer',
         icon: <Grid3X3 className="w-4 h-4" />,
-        plannedModuleId: 'smart_plate_designer',
-        badge: 'Planned',
+        badge: 'v0.2',
       },
       {
-        id: 'planned_laboratory_calculator',
+        id: 'lab_calculator',
         label: 'Laboratory Calculator',
         icon: <Calculator className="w-4 h-4" />,
-        plannedModuleId: 'laboratory_calculator',
-        badge: 'Planned',
+        badge: 'v0.2',
       },
       {
         id: 'planned_experimental_planner',
@@ -97,21 +100,19 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
         id: 'pharmacology',
         label: 'Universal Pharmacology',
         icon: <TrendingUp className="w-4 h-4" />,
-        badge: 'v0.1',
+        badge: 'v0.4',
       },
       {
-        id: 'planned_drug_synergy',
+        id: 'drug_synergy',
         label: 'Drug Synergy Analyzer',
         icon: <Grid3X3 className="w-4 h-4" />,
-        plannedModuleId: 'drug_synergy',
-        badge: 'Planned',
+        badge: 'v0.3',
       },
       {
-        id: 'planned_assay_qc',
+        id: 'assay_qc',
         label: 'Assay Quality Control',
         icon: <ShieldCheck className="w-4 h-4" />,
-        plannedModuleId: 'assay_qc',
-        badge: 'Planned',
+        badge: 'v0.3',
       },
       {
         id: 'planned_time_course',
@@ -121,11 +122,10 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
         badge: 'Planned',
       },
       {
-        id: 'planned_single_cell_phenotyping',
+        id: 'single_cell_phenotyping',
         label: 'Single-Cell Phenotyping',
         icon: <ScatterChart className="w-4 h-4" />,
-        plannedModuleId: 'single_cell_phenotyping',
-        badge: 'Planned',
+        badge: 'v0.4',
       },
       {
         id: 'planned_organoid_intelligence',
@@ -322,6 +322,23 @@ export default function App() {
     });
   };
 
+  const openModule = (moduleId: string, displayName: string) => {
+    const viewMap: Record<string, string> = {
+      universal_pharmacology: 'pharmacology',
+      smart_plate_designer: 'plate_designer',
+      laboratory_calculator: 'lab_calculator',
+      drug_synergy: 'drug_synergy',
+      assay_qc: 'assay_qc',
+      single_cell_phenotyping: 'single_cell_phenotyping',
+    };
+    const v = viewMap[moduleId];
+    if (!v) {
+      openPlanned(moduleId);
+      return;
+    }
+    openOrFocusTab({ id: `tab_${v}`, title: displayName, view: v });
+  };
+
   const handleNavClick = (item: NavItem) => {
     if (item.plannedModuleId) {
       openPlanned(item.plannedModuleId);
@@ -399,7 +416,7 @@ export default function App() {
             className="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200 border border-amber-200 dark:border-amber-800"
             data-testid="ruo-badge"
           >
-            Research Use Only · v0.1.0
+            Research Use Only · v0.4.0
           </span>
           <button
             type="button"
@@ -518,6 +535,7 @@ export default function App() {
                 loadingExample={loadingExample}
                 onLoadExample={handleLoadExample}
                 onOpenPharmacology={openPharmacology}
+                onOpenModule={openModule}
                 onOpenPlanned={openPlanned}
                 onNavigate={(view) =>
                   openOrFocusTab({ id: `tab_${view}`, title: view.replace(/_/g, ' '), view })
@@ -545,6 +563,24 @@ export default function App() {
                 darkMode={darkMode}
                 onRefreshWorkspace={refreshSummary}
               />
+            )}
+
+            {activeTab.view === 'plate_designer' && (
+              <PlateDesignerView onRefreshWorkspace={refreshSummary} />
+            )}
+
+            {activeTab.view === 'lab_calculator' && <LabCalculatorView darkMode={darkMode} />}
+
+            {activeTab.view === 'drug_synergy' && (
+              <SynergyView darkMode={darkMode} onRefreshWorkspace={refreshSummary} />
+            )}
+
+            {activeTab.view === 'assay_qc' && (
+              <AssayQCView darkMode={darkMode} onRefreshWorkspace={refreshSummary} />
+            )}
+
+            {activeTab.view === 'single_cell_phenotyping' && (
+              <SingleCellView darkMode={darkMode} onRefreshWorkspace={refreshSummary} />
             )}
 
             {activeTab.view === 'planned' && (

@@ -67,10 +67,24 @@ Executed via `PYTHONPATH=. uv run python benchmarks/benchmark_pharmacology.py` o
 
 ---
 
-## 4. Scientific Validation Status & Remaining Real-Data Work
+## 4. Phase 2, 3 & 4 Software Verification Results (`SV-18` through `SV-23`)
+
+| Criterion | Module | Verification Scope | Automated Test | Status |
+|---|---|---|---|---|
+| `SV-18` | Smart Plate Designer | 6–1536 well coordinates (`AF48`), DMSO limit detection (`1.0% > 0.5%`), control-preserving randomization, Echo 2.5 nL worklists, Project handoff | `tests/scientific/test_phase2_3_4_validation.py::test_phase2_smart_plate_designer_formats_dmso_randomization_and_worklists` | **PASS** |
+| `SV-19` | Laboratory Calculator | Exact dimensional recovery (`< 1e-6` rel err) for Molarity, Serial Dilutions, Cell Seeding, 2-point & log-linear Doubling Time, Master Mix, Antibody Dilution, DMSO Backfill | `tests/scientific/test_phase2_3_4_validation.py::test_phase2_laboratory_calculator_analytical_accuracy` | **PASS** |
+| `SV-20` | Drug Synergy Analyzer | Ground-truth Synergistic (`δ > +10` across Bliss/Loewe/HSA/ZIP), Sham Additive (`|δ_Loewe| < 4.0`), Antagonistic (`δ < -10`), inter-replicate `r > 0.95` | `tests/scientific/test_phase2_3_4_validation.py::test_phase3_synergy_bliss_loewe_hsa_zip_ground_truth` | **PASS** |
+| `SV-21` | Cross-Plate Assay QC | Shewhart control limits, Spearman downward vehicle drift (`rho < -0.9`, `p < 0.05`), Kruskal-Wallis batch shift (`p < 0.01`), composite spatial Z-heatmap | `tests/scientific/test_phase2_3_4_validation.py::test_phase3_cross_plate_longitudinal_qc_drift_and_batch_detection` | **PASS** |
+| `SV-22` | Single-Cell Phenotyping | Harmony/IN Carta/CellProfiler schema detection, full-dataset 2D gating, Diffusion Manifold + K-Means silhouette, vehicle-calibrated 2N peak, bio-replicate-aware Sub-G1 `EC50` | `tests/scientific/test_phase2_3_4_validation.py::test_phase4_single_cell_phenotyping_gating_cell_cycle_and_bio_replicate_pharmacology` | **PASS** |
+| `SV-23` | Full Browser E2E (Phases 0–4) | Headless Chromium workflow exercising Pharmacology, Plate Designer handoff, Lab Calculator, Drug Synergy, Longitudinal QC, and Single-Cell Studio with 0 console/page errors | `tests/end_to_end/test_browser_workflow.py::test_end_to_end_15_step_browser_workflow` | **PASS** |
+
+---
+
+## 5. Scientific Validation Status & Remaining Real-Data Work
 
 - **Current Validation Status**: `software_verified_synthetic_only`
 - **Outstanding Scientific Validation Requirements**:
-  1. Head-to-head comparison against **GraphPad Prism** (v10+) on ≥25 real pharmaceutical CTG, CTG-3D, and HCI plates (confirming `|ΔpIC50| <= 0.05` across constrained/unconstrained 4PL/3PL/5PL fits).
-  2. Cross-validation of `GR50`, `GRmax`, `GRinf`, and `GEC50` outputs against the published Hafner et al. `GRmetrics` R/Python package on real oncology time-zero datasets.
-  3. Evaluation of edge-effect and spatial drift sensitivity across real 384-well and 1536-well high-throughput screening plates.
+  1. Head-to-head comparison against **GraphPad Prism** (v10+) on ≥25 real pharmaceutical CTG, CTG-3D, and HCI plates (confirming `|ΔpIC50| <= 0.05`).
+  2. Cross-validation of `GR50`, `GRmax`, `GRinf`, and `GEC50` against Hafner et al. `GRmetrics`, and of Bliss/Loewe/HSA/ZIP against `SynergyFinder` on real oncology combination screens.
+  3. Evaluation of single-cell gating and cell-cycle classification on real Revvity Harmony / Molecular Devices IN Carta / CellProfiler datasets exceeding 1 GB.
+

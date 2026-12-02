@@ -28,3 +28,29 @@
 - **Out-of-Range Thresholds**: Any threshold outside `[C_min, C_max]` is reported explicitly as `< C_min` or `> C_max` rather than an unjustified extrapolated number.
 - **GI50, TGI, LC50, Gmax, and GR50**: Computed **only** when valid background-corrected time-zero (`T0 > 0`) controls and net positive vehicle control growth (`N_veh > 1.05 × N_T0`) are present. Endpoint viability is never substituted.
 - **Biological vs Technical Replicates**: Technical wells are never bootstrapped as independent biological replicates. Bootstrap CIs require ≥ 3 independent biological replicates/plates.
+
+---
+
+## 3. Phase 2 — Smart Plate Designer & Laboratory Calculator
+
+- **Smart Plate Designer**:
+  - Choose `6`, `12`, `24`, `48`, `96`, `384`, or `1536` well format.
+  - Place standard controls (`Blank`, `Day-0 T0`, `DMSO Vehicle`, `Positive Staurosporine`), build horizontal/vertical serial dilutions, place 6×6 drug combination checkerboards, or deterministically randomize treatments (`seed=42`) while locking controls.
+  - Inspect live **DMSO Solvent Safety Alerts** (flags any well exceeding `max_dmso_pct`, default `0.5%`), cell seeding master mix volumes with overage %, and export **Plate Map CSV**, **Echo Acoustic Picklist CSV** (2.5 nL quantization + DMSO backfill), or **Tecan / Biomek Worklist CSV**.
+  - Click **Save Plate Map to Project** to immediately hand off your designed layout into Universal Pharmacology Analyzer or Drug Synergy Analyzer.
+- **Laboratory Calculator**:
+  - 7 bench calculators with explicit formulas: Molarity & Mass (`m = C · V · MW`), Serial Dilutions (`C1V1 = C2V2`), Cell Seeding, Cell Doubling Time (2-point exact & multi-point log-linear OLS regression with live Plotly growth plot), Master Mix scaling, Multiplex Antibody Dilution, and Compound/DMSO Backfill.
+
+## 4. Phase 3 — Drug Combination Synergy & Cross-Plate Longitudinal Assay QC
+
+- **Drug Combination & Synergy Analyzer**:
+  - Click **Load Synthetic Synergy Study** (or select any combination dataset) to model **Bliss Independence**, **Loewe Additivity** (Brent root-finding + generalized partial-efficacy boundary handling), **HSA**, and **ZIP** (Yadav et al., 2015) side by side.
+  - Inspect Mean `δ` (95% CI, p-value), Most Synergistic Area (`MSA`), Combination Sensitivity Score (`CSS`), inter-replicate Pearson `r`, Observed Inhibition Heatmap, and diverging Synergy Landscape Heatmaps.
+- **Assay Quality Control (Longitudinal)**:
+  - Select any multi-plate dataset to render Shewhart `Z'` / robust `Z'` control charts, Spearman vehicle drift detection, Kruskal-Wallis batch variability, and the **Composite Spatial Artifact Heatmap** (mean plate Z-score across all plates).
+
+## 5. Phase 4 — Single-Cell Phenotyping Studio
+
+- Supports **Revvity Harmony**, **Molecular Devices IN Carta**, **CellProfiler**, and generic single-cell CSV/Parquet tables.
+- Click **Load Synthetic HCI Study (5,280 Cells)** to inspect **PCA** or **Markov Diffusion Manifold (PHATE-operator)** embeddings, K-Means/GMM clustering (Silhouette + Shannon entropy), **vehicle-calibrated 2N/4N cell-cycle classification** (`Sub-G1`, `G1`, `S`, `G2/M`, `Polyploid`), stacked dose-shift bars, and **biological-replicate-aware subpopulation pharmacology** (strictly aggregating to well/replicate level before 4PL fitting).
+

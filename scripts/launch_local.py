@@ -42,14 +42,16 @@ def main() -> None:
             "Ensure an approved enterprise reverse proxy and ONCOLAB_AUTH_TOKEN are configured."
         )
 
+    from backend import __release_name__
+
     port = _find_available_port(args.host, args.port)
     url = f"http://{args.host}:{port}"
 
-    print("=" * 64)
-    print("  OncoLab Studio v0.1.0 — Pharmacology Foundation")
+    print("=" * 72)
+    print(f"  {__release_name__}")
     print("  Designation: Research Use Only (Local-First Processing)")
     print(f"  Local URL  : {url}")
-    print("=" * 64)
+    print("=" * 72)
 
     if not args.no_browser:
         def _open() -> None:

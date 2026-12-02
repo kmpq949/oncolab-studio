@@ -143,6 +143,34 @@ def test_end_to_end_15_step_browser_workflow() -> None:
                 page.get_by_test_id("reproduce-current-run-btn").click()
                 page.get_by_text("Reproduced run").wait_for(timeout=20000)
 
+                # Phase 2: Smart Plate Designer + Project Handoff & Lab Calculator
+                page.get_by_test_id("nav-plate_designer").click()
+                page.get_by_test_id("place-controls-btn").click()
+                page.get_by_test_id("apply-dilution-btn").click()
+                page.get_by_test_id("save-platemap-project-btn").click()
+                page.get_by_text("Saved plate map directly to Project").wait_for(timeout=15000)
+
+                page.get_by_test_id("nav-lab_calculator").click()
+                page.get_by_test_id("calc-compute-btn").click()
+                page.get_by_text("4.345 mg").first.wait_for(timeout=10000)
+
+                # Phase 3: Drug Synergy & Longitudinal Assay QC
+                page.get_by_test_id("nav-drug_synergy").click()
+                page.get_by_test_id("synergy-load-example-btn").click()
+                page.get_by_test_id("synergy-model-table").wait_for(timeout=25000)
+                assert "ANTAGONISTIC" in page.get_by_test_id("synergy-model-table").inner_text().upper()
+                page.get_by_role("button", name="Olaparib + ATRi_ONC101 (MDA-MB-231)").click()
+                assert "SYNERGISTIC" in page.get_by_test_id("synergy-model-table").inner_text().upper()
+
+                page.get_by_test_id("nav-assay_qc").click()
+                page.get_by_test_id("qc-load-demo-btn").click()
+                page.get_by_text("Longitudinal Z' Control Chart").wait_for(timeout=25000)
+
+                # Phase 4: Single-Cell Phenotyping Studio
+                page.get_by_test_id("nav-single_cell_phenotyping").click()
+                page.get_by_test_id("sc-load-example-btn").click()
+                page.get_by_test_id("sc-total-cells").wait_for(timeout=30000)
+
                 browser.close()
         finally:
             proc.terminate()

@@ -208,4 +208,95 @@ export const api = {
   listJobs: () => apiJson<{ jobs: any[] }>('/api/jobs'),
   getJob: (jobId: string) => apiJson<{ job: any }>(`/api/jobs/${jobId}`),
   cancelJob: (jobId: string) => apiJson<{ job: any }>(`/api/jobs/${jobId}/cancel`, { method: 'POST' }),
+
+  // Phase 2A: Smart Plate Designer
+  plateCreate: (body: { plate_format: number; plate_id: string; well_volume_uL?: number; target_dmso_pct?: number }) =>
+    apiJson<{ layout: any }>('/api/plate-designer/create', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  plateSerialDilution: (layout: any, spec: any) =>
+    apiJson<{ layout: any }>('/api/plate-designer/serial-dilution', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ layout, spec }),
+    }),
+  plateControls: (layout: any, spec: any) =>
+    apiJson<{ layout: any }>('/api/plate-designer/controls', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ layout, spec }),
+    }),
+  plateComboMatrix: (layout: any, spec: any) =>
+    apiJson<{ layout: any }>('/api/plate-designer/combination-matrix', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ layout, spec }),
+    }),
+  plateRandomize: (layout: any, spec: { seed: number; preserve_controls: boolean; avoid_edge_wells: boolean }) =>
+    apiJson<{ layout: any }>('/api/plate-designer/randomize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ layout, spec }),
+    }),
+  plateValidate: (body: {
+    layout: any;
+    cells_per_well: number;
+    cell_stock_density_per_mL: number;
+    overage_pct: number;
+    max_dmso_pct: number;
+  }) =>
+    apiJson<any>('/api/plate-designer/validate', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+  plateSaveToProject: (body: {
+    project_id: string;
+    experiment_id?: string | null;
+    dataset_name?: string;
+    layout: any;
+  }) =>
+    apiJson<{ dataset: Dataset }>('/api/plate-designer/save-to-project', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+
+  // Phase 2B: Laboratory Calculator
+  runCalculator: (calcType: string, body: Record<string, any>) =>
+    apiJson<any>(`/api/lab-calculator/${calcType}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+
+  // Phase 3A: Drug Combination & Synergy
+  synergyLoadExample: () =>
+    apiJson<any>('/api/synergy/load-example', { method: 'POST' }),
+  synergyRun: (body: { dataset_id: string; project_id?: string; run_name?: string; config?: Record<string, any> }) =>
+    apiJson<any>('/api/synergy/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
+
+  // Phase 3B: Cross-Plate Assay QC
+  assayQcAnalyze: (datasetId: string, subtractBlank = true) =>
+    apiJson<any>('/api/assay-qc/analyze', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ dataset_id: datasetId, subtract_blank: subtractBlank }),
+    }),
+
+  // Phase 4: Single-Cell Phenotyping Studio
+  singleCellLoadExample: () =>
+    apiJson<any>('/api/single-cell/load-example', { method: 'POST' }),
+  singleCellRun: (body: { dataset_id: string; project_id?: string; run_name?: string; config?: Record<string, any> }) =>
+    apiJson<any>('/api/single-cell/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    }),
 };

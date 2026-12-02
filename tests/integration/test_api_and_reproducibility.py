@@ -25,8 +25,13 @@ def test_full_api_lifecycle_exports_and_reproducibility(tmp_path: Path) -> None:
     mods = client.get("/api/modules").json()["modules"]
     by_id = {m["module_id"]: m for m in mods}
     assert by_id["universal_pharmacology"]["status"] == "implemented"
-    assert by_id["drug_synergy"]["status"] == "planned"
-    assert by_id["single_cell_phenotyping"]["status"] == "planned"
+    assert by_id["smart_plate_designer"]["status"] == "implemented"
+    assert by_id["laboratory_calculator"]["status"] == "implemented"
+    assert by_id["drug_synergy"]["status"] == "implemented"
+    assert by_id["assay_qc"]["status"] == "implemented"
+    assert by_id["single_cell_phenotyping"]["status"] == "implemented"
+    assert by_id["organoid_intelligence"]["status"] == "planned"
+    assert by_id["microscopy_image_analysis"]["status"] == "planned"
 
     # Load synthetic oncology example (creates Project, Study, Experiment, Assay + Plate Map Merge, Baseline Run)
     ex = client.post("/api/pharmacology/load-example")

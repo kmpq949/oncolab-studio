@@ -21,18 +21,16 @@ OncoLab Studio is developed sequentially to guarantee scientific accuracy, repro
 - Multi-sheet Excel, CSV, Parquet, JSON manifest, SVG, PDF, high-DPI PNG/TIFF, Methods summary, and self-contained project ZIP exports
 - Synthetic ground-truth validation suite, benchmarks, Windows install/launch scripts, and E2E browser workflow tests
 
-## Phase 2 — Smart Plate Designer & Laboratory Calculator (`Planned`)
-- Interactive 6–1536-well plate layout designer with serial dilutions, randomization, control placement, and combination matrices
-- Solvent/DMSO checks, master mix & cell seeding calculators, liquid-handling export adapters (Echo, Biomek, Mantis, Tecan)
-- Direct handoff of designed plate maps into Universal Pharmacology Analyzer imports
+## Phase 2 — Smart Plate Designer and Laboratory Calculator (`v0.2.0` — Implemented)
+- Interactive 6–1536 well plate layout designer (`backend/modules/plate_designer/`) with serial dilutions, control placement, drug combination checkerboards, deterministic seeded randomization, DMSO safety checks & backfill equalization, cell seeding master mix, Echo Acoustic & Tecan/Biomek worklists, and 1-click plate-map handoff into Projects
+- Scientifically verified 7-mode Laboratory Calculator (`backend/modules/lab_calculator/`): Molarity & mass, C1V1/serial dilutions, cell seeding, 2-point & log-linear cell doubling time, master mix scaling, multiplex antibody dilution, and compound/DMSO backfill dispensing
 
-## Phase 3 — Assay Quality Control & Drug Combination / Synergy (`Planned`)
-- Cross-plate longitudinal QC dashboards, batch drift tracking, and historical assay benchmarking
-- Validated Bliss independence, Loewe additivity, HSA, and ZIP combination synergy engines with replicate consistency diagnostics
+## Phase 3 — Assay QC and Drug Synergy (`v0.3.0` — Implemented)
+- Cross-plate longitudinal Assay Quality Control (`backend/modules/assay_qc/`): Shewhart control charts (`Z'`, robust `Z'`, `SSMD`, vehicle drift), Spearman drift trend tests, Kruskal-Wallis batch variability, and composite spatial artifact heatmaps
+- Drug Combination & Synergy Analyzer (`backend/modules/synergy/`): Verified Bliss independence, Loewe additivity (Brent root-finding + generalized partial-efficacy handling), HSA, and ZIP (Yadav et al. 2015) models, Most Synergistic Area (MSA), Combination Sensitivity Score (CSS), replicate consistency, and diverging Plotly synergy heatmaps
 
-## Phase 4 — Single-Cell Phenotyping Studio (`Planned`)
-- High-content single-cell ingestion (Harmony, IN Carta, CellProfiler) engineered for >1 GB datasets and millions of cells
-- Interactive gating, PCA, UMAP, PHATE, clustering, cell-cycle classification, and biological-replicate-aware subpopulation pharmacology
+## Phase 4 — Single-Cell Phenotyping (`v0.4.0` — Implemented)
+- High-dimensional Single-Cell Phenotyping Studio (`backend/modules/single_cell/`): Harmony / IN Carta / CellProfiler schema auto-detection, interactive 2D gating over full datasets, PCA & Markov Diffusion Manifold (PHATE-operator) embeddings, K-Means/GMM clustering with Silhouette & Shannon entropy heterogeneity, vehicle-calibrated 2N/4N cell-cycle classification, and biological-replicate-aware subpopulation pharmacology
 
 ## Phase 5 — Organoid Intelligence (`Planned`)
 - 2D/3D organoid segmentation, diameter/volume/lumen morphology, live/dead and fragmentation tracking, and CTG 3D correlation

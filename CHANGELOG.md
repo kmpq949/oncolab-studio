@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0] — Phases 2, 3 & 4 Suite (Research Evaluation Release)
+
+### Added — Phase 2 (Smart Plate Designer & Laboratory Calculator)
+- Interactive 6–1536 well Smart Plate Designer (`backend/modules/plate_designer/`, `PlateDesignerView.tsx`) with serial dilution builder, control block placement, 6×6 drug combination matrix generator, deterministic seeded randomization, DMSO limit alerting & backfill calculation, cell seeding volume planner, Echo Acoustic / Tecan / Biomek CSV worklists, and 1-click Save Plate Map to Project
+- 7-tool Laboratory Calculator (`backend/modules/lab_calculator/`, `LabCalculatorView.tsx`): Molarity, Serial Dilutions, Cell Seeding, 2-point & log-linear Doubling Time, Master Mix, Multiplex Antibody Dilution, and Compound/DMSO Backfill
+
+### Added — Phase 3 (Drug Combination & Synergy + Cross-Plate Longitudinal Assay QC)
+- Drug Combination & Synergy Analyzer (`backend/modules/synergy/`, `SynergyView.tsx`) implementing verified Bliss independence, Loewe additivity (Brent root-finding), HSA, and ZIP (Yadav et al. 2015) models, MSA, CSS, replicate consistency, diverging Plotly synergy heatmaps, and synthetic 3-pair benchmark study
+- Cross-Plate Longitudinal Assay QC (`backend/modules/assay_qc/`, `AssayQCView.tsx`) with Shewhart control charts, Spearman drift tests, Kruskal-Wallis batch variability, and composite spatial artifact heatmaps
+
+### Added — Phase 4 (Single-Cell Phenotyping Studio)
+- Single-Cell Phenotyping Studio (`backend/modules/single_cell/`, `SingleCellView.tsx`) supporting Harmony/IN Carta/CellProfiler schema detection, full-dataset 2D gating, PCA & Diffusion Manifold (PHATE-operator) embeddings, K-Means/GMM clustering, vehicle-calibrated 2N/4N cell-cycle classification, and biological-replicate-aware subpopulation pharmacology
+
 ## [0.1.0] — Pharmacology Foundation (Research Evaluation Release)
 
 ### Added — Phase 0 (Platform Foundation)
